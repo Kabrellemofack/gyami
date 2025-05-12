@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="icon" type="image/x-icon" th:href="@{/img/favicon.png}" />
+  <link rel="stylesheet" href="">
   <title th:text="(${! #strings.isEmpty(titre)} ?  ${titre} + ' - ' : '' ) + 'La Cantine'">La Cantine</title>
   <link rel="stylesheet" th:href="@{/css/styles.css}" />
   <script th:src="@{/lib/jquery/jquery.min.js}"></script>
@@ -32,8 +33,9 @@
         <!-- Logo et nom du site -->
         <a class="navbar-brand" th:href="@{/}">
           <picture>
-            <source media="(max-width: 768px)" th:srcset="@{/img/logo-carre-28.png}">
-            <img class="img-fluid" th:src="@{/img/logo-carre-40.png}">
+            <source media="(max-width: 768px)" th:srcset="@{/img/logo.jpg}">
+            <img class="img-fluid" th:src="@{/img/logo.jpg}" style="height:45px; width:45px; border-radius: 50%;">
+
           </picture>
           <span class="xtext-primary xfw-bold" style="color: navy;">CKC • Bol d'Air</span>
         </a>
@@ -124,6 +126,35 @@
   <th:block th:fragment="bottom-scripts">
     <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
   </th:block> <!-- Fin Fragment Scripts définis dans le layout -->
+  <!-- le footer ameliore-->
+  <footer th:fragment="footer2" class="text-white py-3 mt-auto ">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <!-- Bloc téléphone -->
+          <div class="d-flex align-items-center mb-2">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
+              alt="Téléphone" style="height: 20px; margin-right: 10px;">
+            <span>05 55 03 25 84</span>
+          </div>
+
+          <!-- Bloc adresse -->
+          <div class="d-flex align-items-start">
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
+              alt="Adresse" style="height: 20px; margin-right: 10px; margin-top: 2px;">
+            <div>
+              <div>13 Route d'Aixe, 87420</div>
+              <div>Saint-Victur</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <div></div>
 
 </body>
 
