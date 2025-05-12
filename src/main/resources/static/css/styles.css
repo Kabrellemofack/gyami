@@ -2,6 +2,7 @@
 @import url(../lib/bootstrap/bootstrap-icons.min.css);
 @import url(../lib/fontawesome/css/all.min.css);
 
+
 /* classe nospin - supprime le spinner das champs de type number */
 /*-------*/
 /* Chrome, Safari, Edge, Opera */
@@ -10,7 +11,89 @@ input.nospin::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
+
 /* Firefox */
 input.nospin[type=number] {
   -moz-appearance: textfield;
+}
+
+.col-md-2 {
+  background-color: #0a1a2e;
+  box-shadow: 0 4px 8px rgba(2, 8, 19, 0.3);
+  color: #e0e0e0;
+  border: 1px solid #040c1a;
+  padding: 1rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.auth-form {
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  min-width: 120px;
+  font-weight: bold;
+  margin-bottom: 0;
+  color: #12766b;
+}
+
+.form-control {
+  border-radius: 20px;
+  padding: 10px 15px;
+  border: 2px solid #12766b;
+  flex-grow: 1;
+}
+
+.btn-connexion {
+  background-color: #12766b;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 25px;
+  width: 100%;
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-connexion:hover {
+  background-color: #0d5d54;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+.arrow-button {
+  position: relative;
+  background-color: #12766b;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+  width: 150px;
+  font-weight: bold;
+}
+
+.arrow-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -20px;
+  width: 0;
+  height: 0;
+  border-top: 25px solid transparent;
+  border-bottom: 25px solid transparent;
+  border-left: 20px solid #12766b;
 }
