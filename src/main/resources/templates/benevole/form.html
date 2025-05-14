@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html th:with="tabTitle=${item.nom} != null ? ${item.nom} : 'Nouveau bénévole'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body>
+
+  <!-- En-tête -->
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <section class="container my-4">
+
+    <h2 class="mb-4 text-center">Bénévole</h2>
+
+    <div class="mt-lg-5 mx-auto" style="max-width: 30rem;">
+
+      <form th:action="@{/benevole/form}" th:object="${item}" method="post">
+        <!-- Matricule -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="matricule" class="col-form-label">Matricule</label>
+          </div>
+          <div class="col">
+            <input type="text" th:field="*{matricule}" required maxlength="250" class="form-control" autofocus />
+            <div th:errors="*{matricule}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Nom -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="nom" class="col-form-label">Nom</label>
+          </div>
+          <div class="col">
+            <input type="text" th:field="*{nom}" required maxlength="150" class="form-control" />
+            <div th:errors="*{nom}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Prénom -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="prenom" class="col-form-label">Prénom</label>
+          </div>
+          <div class="col">
+            <input type="text" th:field="*{prenom}" required maxlength="250" class="form-control" />
+            <div th:errors="*{prenom}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Date de naissance -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="dateNaissance" class="col-form-label">Date de naissance</label>
+          </div>
+          <div class="col">
+            <input type="date" th:field="*{dateNaissance}" required class="form-control" />
+            <div th:errors="*{dateNaissance}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="telephone" class="col-form-label">Téléphone</label>
+          </div>
+          <div class="col">
+            <input type="text" th:field="*{telephone}" required maxlength="9" class="form-control" />
+            <div th:errors="*{telephone}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="mail" class="col-form-label">Email</label>
+          </div>
+          <div class="col">
+            <input type="email" th:field="*{mail}" required class="form-control" />
+            <div th:errors="*{mail}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Type de bénévole -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="typeBenevole" class="col-form-label">Type</label>
+          </div>
+          <div class="col">
+            <select th:field="*{typeBenevole}" class="form-control" required>
+              <option value="">-- Sélectionner --</option>
+              <option th:value="true">Permanent</option>
+              <option th:value="false">Temporaire</option>
+            </select>
+            <div th:errors="*{typeBenevole}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Affectation poste -->
+        <div class="row my-4">
+          <div class="col-12 col-xl-4">
+            <label for="posteId" class="col-form-label">Poste</label>
+          </div>
+          <div class="col">
+            <select th:field="*{poste.id}" class="form-control" required>
+              <option th:each="poste : ${postes}" th:value="${poste.id}"
+                th:text="${poste.nom + ' - ' + poste.horaireDintervention}" th:disabled="${poste.nombreDePlaces == 0}">
+              </option>
+            </select>
+            <div th:if="${#fields.hasErrors('poste.id')}" th:errors="*{poste.id}" class="text-danger"></div>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-4 text-center">
+          <input type="submit" class="btn btn-primary" value="Valider">
+          <a th:href="@{/benevole/list}" class="btn btn-outline-secondary">Fermer</a>
+        </div>
+
+      </form>
+    </div>
+
+  </section>
+
+  <!-- Message d'alerte -->
+  <div th:replace="~{_fragments/component :: alert}"></div>
+
+  <!-- Pied de page -->
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+
+  <!-- Scripts -->
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+
+</body>
+
+</html>

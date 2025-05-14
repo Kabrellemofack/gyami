@@ -29,11 +29,10 @@ CREATE TABLE Competition(
 );
 
 CREATE TABLE Poste(
-   id INTEGER,
+   id SERIAL PRIMARY KEY,
    Nom VARCHAR(150) NOT NULL,
    Nombre_de_places INTEGER NOT NULL,
-   Horaire_d_intervention TIME NOT NULL,
-   PRIMARY KEY(id)
+   Horaire_d_intervention VARCHAR(150) NOT NULL
 );
 
 CREATE TABLE Equipe(
