@@ -97,3 +97,58 @@ input.nospin[type=number] {
   border-bottom: 25px solid transparent;
   border-left: 20px solid #12766b;
 }
+
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fef8f8;
+}
+
+.sidebar {
+  background-color: #001F3F;
+  color: white;
+  height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 0.5rem 0;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #117A7A;
+  padding-left: 0.5rem;
+  border-left: 4px solid #0ff;
+}
+
+.form-section {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+.form-section h2 {
+  background-color: #006666;
+  color: white;
+  padding: 1rem;
+  border-radius: 10px 10px 0 0;
+  margin: -2rem -2rem 2rem -2rem;
+}
+
+.form-control {
+  background-color: #d4ffff;
+  border: none;
+  border-radius: 20px;
+}
+
+.btn-inscrire {
+  background-color: #006666;
+  color: white;
+  border-radius: 20px;
+  padding: 0.5rem 2rem;
+}
