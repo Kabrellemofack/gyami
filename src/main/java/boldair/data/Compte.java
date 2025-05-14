@@ -17,7 +17,7 @@ public class Compte {
 	// -------
 	// Champs
 	// -------
-
+	
 	@Id
 	private Long	idCompte;
 	private String	pseudo;

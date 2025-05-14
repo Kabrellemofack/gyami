@@ -24,8 +24,8 @@
   <!--  -->
   <!-- Fragment En-tête de page - Barre de navigation -->
   <!--  -->
-  <header th:fragment="header" class="sticky-top">
 
+  <header th:fragment="header" class="sticky-top">
     <!-- Barre de navigation -->
     <nav class="p-0 navbar navbar-expand-md bg-info xnavbar-dark">
       <div class=" container-fluid">
@@ -58,12 +58,18 @@
                 <li>
                   <a th:href="@{/compte/list}" class="dropdown-item">Comptes</a>
                 </li>
+
               </ul>
+
+
             </li> <!-- Fin Liste déroulante Gestion -->
 
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/compte/list}" class="nav-link">Inscription</a>
             </li>
 
             <!-- Liste déroulante A Propos -->
@@ -73,6 +79,7 @@
                 <li>
                   <a th:href="@{/}" class="dropdown-item">Accueil</a>
                 </li>
+
                 <li>
                   <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
                 </li>
@@ -127,25 +134,24 @@
     <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
   </th:block> <!-- Fin Fragment Scripts définis dans le layout -->
   <!-- le footer ameliore-->
-  <footer th:fragment="footer2" class="text-white py-3 mt-auto ">
+  <footer th:fragment="foot" class="text-white py-3 mt-auto ">
     <div class="container">
       <div class="row">
         <div class="col-12">
-          <!-- Bloc téléphone -->
-          <div class="d-flex align-items-center mb-2">
+
+          <div class="d-flex align-items-center ">
             <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
               alt="Téléphone" style="height: 20px; margin-right: 10px;">
             <span>05 55 03 25 84</span>
           </div>
 
-          <!-- Bloc adresse -->
+
           <div class="d-flex align-items-start">
             <img
               src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
               alt="Adresse" style="height: 20px; margin-right: 10px; margin-top: 2px;">
             <div>
-              <div>13 Route d'Aixe, 87420</div>
-              <div>Saint-Victur</div>
+              <div>13 Route d'Aixe, 87420<br>Saint-Victur</div>
             </div>
           </div>
         </div>
