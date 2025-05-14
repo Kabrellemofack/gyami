@@ -33,5 +33,23 @@ public class WebPublic {
 	public String quiSommesNous() {
 		return "public/qui-sommes-nous";
 	}
+	// -------
+		// politique de confidentialite()
+	@GetMapping("/politique-confidentialite")
+		public String PolitiqueConfidentialite() {
+			return "public/politique-confidentialite";
+		
+	}
+	
+	@GetMapping("/actualite")
+	public String actualite() {
+		return "public/actualite";
+	
+}
+	@GetMapping("/inscription")
+	public String inscription() {
+		return "public/inscription";
+	
+}
 
 }
