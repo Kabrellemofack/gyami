@@ -96,11 +96,16 @@ CREATE TABLE Resultat(
    FOREIGN KEY(Num_Epreuve) REFERENCES Epreuve(Num_Epreuve)
 );
 
-CREATE TABLE Ocuuper(
+CREATE TABLE Occuper(
    Matricule VARCHAR(250),
    id INTEGER,
    horaire TIME NOT NULL,
    PRIMARY KEY(Matricule, id),
    FOREIGN KEY(Matricule) REFERENCES Benevole(Matricule),
    FOREIGN KEY(id) REFERENCES Poste(id)
+);
+CREATE TABLE galerie (
+    id BIGSERIAL PRIMARY KEY,
+    nom_section VARCHAR(150) NOT NULL,
+    chemin_image TEXT NOT NULL
 );

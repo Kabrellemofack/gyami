@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" th:with="tabTitle='Galerie'">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}"></head>
+
+<body>
+
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <section class="container my-4">
+    <h2 class="mb-4 text-center">Image Galerie</h2>
+    <div class="mx-auto" style="max-width: 30rem;">
+
+      <form th:action="@{/galerie/form}" th:object="$*{item}" method="post">
+
+        <div class="mb-3">
+          <label for="nom" class="form-label">Nom de l'image</label>
+          <input type="text" id="nom" class="form-control" th:field="*{nom}" />
+        </div>
+
+        <div class="mb-3">
+          <label for="url" class="form-label">URL</label>
+          <input type="text" id="url" class="form-control" th:field="*{url}" />
+        </div>
+
+        <div class="mb-3">
+          <label for="section" class="form-label">Section</label>
+          <input type="text" id="section" class="form-control" th:field="*{section}" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+
+      <div th:replace="~{_fragments/component :: alert}"></div>
+    </div>
+  </section>
+
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

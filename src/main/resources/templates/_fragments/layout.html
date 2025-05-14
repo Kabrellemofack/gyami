@@ -75,7 +75,10 @@
               <a th:href="@{/poste/list}" class="nav-link">Postes</a>
             </li>
 
-
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/galerie/list}" class="nav-link">Galerie</a>
+            </li>
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
