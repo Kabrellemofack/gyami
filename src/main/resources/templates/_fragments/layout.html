@@ -65,6 +65,16 @@
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
             </li>
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
+            </li>
+
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/poste/list}" class="nav-link">Postes</a>
+            </li>
+
 
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown">
@@ -114,45 +124,40 @@
   <!--  -->
   <!-- Fragment Pied de page -->
   <!--  -->
-  <footer th:fragment="footer" class="bg-secondary text-bg-dark py-4 text-center">
-    &copy; [[${#dates.format(#dates.createNow(), 'yyyy')}]] • CKC • Bol d'Air
-    <br><br>
-  </footer> <!-- Fin Fragment Pied de page -->
-
-
-  <!--  -->
-  <!-- Fragment Scripts définis dans le layout -->
-  <!--  -->
-  <th:block th:fragment="bottom-scripts">
-    <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
-  </th:block> <!-- Fin Fragment Scripts définis dans le layout -->
-  <!-- le footer ameliore-->
-  <footer th:fragment="footer2" class="text-white py-3 mt-auto ">
+  <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-auto">
     <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <!-- Bloc téléphone -->
-          <div class="d-flex align-items-center mb-2">
-            <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
-              alt="Téléphone" style="height: 20px; margin-right: 10px;">
-            <span>05 55 03 25 84</span>
-          </div>
+      <div class="d-flex justify-content-between align-items-center flex-wrap text-center text-md-start">
 
-          <!-- Bloc adresse -->
-          <div class="d-flex align-items-start">
-            <img
-              src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
-              alt="Adresse" style="height: 20px; margin-right: 10px; margin-top: 2px;">
-            <div>
-              <div>13 Route d'Aixe, 87420</div>
-              <div>Saint-Victur</div>
-            </div>
+        <!-- Bloc téléphone -->
+        <div class="d-flex align-items-center mb-2 mb-md-0">
+          <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
+            alt="Téléphone" style="height: 20px; margin-right: 10px;">
+          <span>05 55 03 25 84</span>
+        </div>
+
+        <!-- Bloc Copyright -->
+        <div class="col-md-4 text-center text-md-end">
+          &copy; [[${#dates.format(#dates.createNow(), 'yyyy')}]] • CKC • Bol d'Air
+        </div>
+
+        <!-- Bloc adresse -->
+        <div class="d-flex align-items-center">
+          <img
+            src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
+            alt="Adresse" style="height: 20px; margin-right: 10px;">
+          <div>
+            <div>13 Route d'Aixe, 87420</div>
+            <div>Saint-Victur</div>
           </div>
         </div>
+
       </div>
     </div>
   </footer>
 
+  <th:block th:fragment="bottom-scripts">
+    <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
+  </th:block>
 
   <div></div>
 
