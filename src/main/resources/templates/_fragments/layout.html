@@ -24,8 +24,8 @@
   <!--  -->
   <!-- Fragment En-tête de page - Barre de navigation -->
   <!--  -->
-  <header th:fragment="header" class="sticky-top">
 
+  <header th:fragment="header" class="sticky-top">
     <!-- Barre de navigation -->
     <nav class="p-0 navbar navbar-expand-md bg-info xnavbar-dark">
       <div class=" container-fluid">
@@ -58,13 +58,21 @@
                 <li>
                   <a th:href="@{/compte/list}" class="dropdown-item">Comptes</a>
                 </li>
+
               </ul>
+
+
             </li> <!-- Fin Liste déroulante Gestion -->
 
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
             </li>
+<<<<<<< HEAD
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/compte/list}" class="nav-link">Inscription</a>
+            </li>
+=======
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
@@ -75,10 +83,15 @@
               <a th:href="@{/poste/list}" class="nav-link">Postes</a>
             </li>
 
+<<<<<<< HEAD
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/galerie/list}" class="nav-link">Galerie</a>
             </li>
+=======
+>>>>>>> d618cfde80d5854b5405a044ed8aa69f31a8eeef
+
+>>>>>>> main
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
@@ -86,6 +99,7 @@
                 <li>
                   <a th:href="@{/}" class="dropdown-item">Accueil</a>
                 </li>
+
                 <li>
                   <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
                 </li>
@@ -127,6 +141,40 @@
   <!--  -->
   <!-- Fragment Pied de page -->
   <!--  -->
+<<<<<<< HEAD
+  <footer th:fragment="footer" class="bg-secondary text-bg-dark py-4 text-center">
+    &copy; [[${#dates.format(#dates.createNow(), 'yyyy')}]] • CKC • Bol d'Air
+    <br><br>
+  </footer> <!-- Fin Fragment Pied de page -->
+
+
+  <!--  -->
+  <!-- Fragment Scripts définis dans le layout -->
+  <!--  -->
+  <th:block th:fragment="bottom-scripts">
+    <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
+  </th:block> <!-- Fin Fragment Scripts définis dans le layout -->
+  <!-- le footer ameliore-->
+  <footer th:fragment="foot" class="text-white py-3 mt-auto ">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+
+          <div class="d-flex align-items-center ">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
+              alt="Téléphone" style="height: 20px; margin-right: 10px;">
+            <span>05 55 03 25 84</span>
+          </div>
+
+
+          <div class="d-flex align-items-start">
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
+              alt="Adresse" style="height: 20px; margin-right: 10px; margin-top: 2px;">
+            <div>
+              <div>13 Route d'Aixe, 87420<br>Saint-Victur</div>
+            </div>
+=======
   <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-auto">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center flex-wrap text-center text-md-start">
@@ -151,6 +199,7 @@
           <div>
             <div>13 Route d'Aixe, 87420</div>
             <div>Saint-Victur</div>
+>>>>>>> d618cfde80d5854b5405a044ed8aa69f31a8eeef
           </div>
         </div>
 

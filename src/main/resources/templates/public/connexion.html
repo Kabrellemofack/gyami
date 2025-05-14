@@ -8,65 +8,42 @@
 </head>
 
 <body>
-  <div class="container-fluid">
-    <h5><a href="#" class="nav-link text-secondary">Contact</a></h5>
-  </div>
-
-  <div class="container-fluid mt-2 my-2 mb-3 w-10">
-    <div class="row align-items-start">
-
-      <div class="col-md-2 mt-2 border border-secondary-subtle d-flex flex-column justify-content-start">
-        <div class="coul">
-          <img src="./img/logo.jpg" alt="Logo du site" class="img-fluid d-block mx-auto my-3" style="max-height: 80px;">
-        </div>
-        <button class="btn btn-connexion fw-bold mt-3">
-          <a class="nav-link" href="#">Accueil</a>
-        </button>
-        <footer class="text-white py-3 mt-auto" th:replace="~{_fragments/layout :: footer2}"></footer>
+  <div class="card text-dark mb-3 shadow mx-auto mt-5" style="width: 450px; height: 500px;">
+    <div class="card-body">
+      <div class="text-center">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.JttmcrrQ9_XqrY60bFEfgQHaHa?cb=iwp1&rs=1&pid=ImgDetMain" alt=""
+          style="height:100px;">
+        <p class="h5 text-success mt-2 fw-bold"><em>S'authentifier</em></p>
       </div>
 
+      <form class="mt-5 auth-form" th:action="@{/login}" method="POST">
 
-      <div class="col-md-10 d-flex flex-column">
+        <div class="form-group">
+          <label for="username" class="form-label"><em>E-mail (ou&nbsp;pesudo)</em></label>
+          <input type="text" id="username" name="username" required autofocus class="form-control">
+        </div>
 
-        <div class="card text-dark mb-3 shadow mx-auto" style="width: 450px; height: 500px;">
-          <div class="card-body">
-            <div class="text-center">
-              <img src="https://tse3.mm.bing.net/th/id/OIP.JttmcrrQ9_XqrY60bFEfgQHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
-                alt="" style="height:100px;">
-              <p class="h5 text-success mt-2 fw-bold"><em>S'authentifier</em></p>
-            </div>
-
-            <form class="mt-5 auth-form" th:action="@{/login}" method="POST">
-
-              <div class="row mb-3">
-                <label for="username" class="col-sm-4 col-form-label text-end"><em>Login :</em></label>
-                <div class="col-sm-8">
-                  <input type="text" id="username" name="username" required autofocus class="form-control">
-                </div>
-              </div>
-
-              <div class="row mb-3 mt-2">
-                <label for="password" class="col-sm-4 col-form-label text-end"><em>Mot de passe :</em></label>
-                <div class="col-sm-8">
-                  <input type="password" id="password" name="password" required class="form-control">
-                </div>
-              </div>
-
-
-              <div class="text-center mt-4 mt-xl-5 mb-5">
-                <input type="submit" class="btn btn-connexion fw-bold" style="width: 200px;" value="Se connecter">
-              </div>
-            </form>
-          </div>
+        <div class="form-group">
+          <label for="password" class="form-label"><em>Mot de passe </em></label>
+          <input type="password" id="password" name="password" required class="form-control">
         </div>
 
 
-        <div class="d-flex justify-content-end px-3 mt-2">
-          <a class="nav-link text-dark px-3" href="#">Politique de confidentialité</a>
-          <a class="nav-link text-dark px-3" href="#">Mentions légales</a>
+        <div class="text-center mt-5 mt-xl-5 mb-5">
+          <button type="submit" class="btn btn-connexion fw-bold" style="width: 200px;"> <em>Se connecter</em>
+          </button>
         </div>
+
+      </form>
+      <div class="d-flex justify-content-end px-3 mt-2">
+        <a class="nav-link text-dark px-3" href="/politique-confidentialite">Politique de confidentialité</a>
+        <a class="nav-link text-dark px-3" href="/mentions-legales">Mentions légales</a>
       </div>
     </div>
+
+
+  </div>
+  </div>
   </div>
 
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
