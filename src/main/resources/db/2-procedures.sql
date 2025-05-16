@@ -42,3 +42,33 @@ $code$;
 
 
 -- Triggers
+-- Création de la séquence pour générer les matricules
+CREATE SEQUENCE matricule_seq START 1;
+-- Fonction de génération de matricule
+CREATE OR REPLACE FUNCTION generer_matricule()
+RETURNS TEXT AS $$
+DECLARE
+    num INTEGER;
+BEGIN
+    num := nextval('matricule_seq');
+    RETURN 'BNV' || LPAD(num::TEXT, 3, '0');
+END;
+$$ LANGUAGE plpgsql;
+
+
+-- Fonction de trigger pour affecter automatiquement le matricule
+CREATE OR REPLACE FUNCTION assigner_matricule()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.Matricule IS NULL THEN
+        NEW.Matricule := generer_matricule();
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Création du trigger
+CREATE TRIGGER trig_auto_matricule
+BEFORE INSERT ON Benevole
+FOR EACH ROW
+EXECUTE FUNCTION assigner_matricule();

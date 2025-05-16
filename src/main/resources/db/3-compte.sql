@@ -33,3 +33,13 @@ INSERT INTO poste (nom, nombre_de_places, horaire_d_intervention) VALUES
 
 
 ALTER SEQUENCE poste_id_seq RESTART WITH 13;
+
+
+
+-- Insertion de 5 bénévoles (le matricule est généré automatiquement par le trigger)
+INSERT INTO benevole (Nom, Prenom, Date_Naissance, Telephone, Mail, type_benevole) VALUES
+('Diabaté', 'Aminata', '2000-03-15', '061234567', 'aminata.dia@example.com', TRUE),
+('Nguyen', 'Lucas', '1998-12-01', '078654321', 'lucas.nguyen@example.com', FALSE),
+('Martins', 'Inès', '2001-06-22', '072345678', 'ines.martins@example.com', TRUE),
+('Diallo', 'Mohamed', '1999-09-10', '069876543', 'mohamed.d@example.com', FALSE),
+('Rossi', 'Clara', '2002-01-30', '060112233', 'clara.rossi@example.com', TRUE);
