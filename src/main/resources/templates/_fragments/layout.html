@@ -68,11 +68,6 @@
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
             </li>
-<<<<<<< HEAD
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/compte/list}" class="nav-link">Inscription</a>
-            </li>
-=======
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
@@ -83,7 +78,6 @@
               <a th:href="@{/poste/list}" class="nav-link">Postes</a>
             </li>
 
->>>>>>> d618cfde80d5854b5405a044ed8aa69f31a8eeef
 
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown">
@@ -99,6 +93,7 @@
                 <li>
                   <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
                 </li>
+
               </ul>
             </li> <!-- Fin Liste déroulante A Propos -->
 
@@ -120,6 +115,7 @@
                 <li sec:authorize="isAuthenticated()">
                   <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
                 </li>
+
               </ul>
             </li> <!-- Fin Liste déroulante Utilisateur -->
           </ul> <!-- Fin Partie droite de la section escamotable -->
@@ -134,40 +130,6 @@
   <!--  -->
   <!-- Fragment Pied de page -->
   <!--  -->
-<<<<<<< HEAD
-  <footer th:fragment="footer" class="bg-secondary text-bg-dark py-4 text-center">
-    &copy; [[${#dates.format(#dates.createNow(), 'yyyy')}]] • CKC • Bol d'Air
-    <br><br>
-  </footer> <!-- Fin Fragment Pied de page -->
-
-
-  <!--  -->
-  <!-- Fragment Scripts définis dans le layout -->
-  <!--  -->
-  <th:block th:fragment="bottom-scripts">
-    <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
-  </th:block> <!-- Fin Fragment Scripts définis dans le layout -->
-  <!-- le footer ameliore-->
-  <footer th:fragment="foot" class="text-white py-3 mt-auto ">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-
-          <div class="d-flex align-items-center ">
-            <img src="https://tse2.mm.bing.net/th/id/OIP.zHip8pOL4hKtHaF3TcNEywHaHa?cb=iwp1&rs=1&pid=ImgDetMain"
-              alt="Téléphone" style="height: 20px; margin-right: 10px;">
-            <span>05 55 03 25 84</span>
-          </div>
-
-
-          <div class="d-flex align-items-start">
-            <img
-              src="https://tse4.mm.bing.net/th/id/OIP.k4PywqbiR4xR0BUnKB1UEAHaHa?cb=iwp1&w=1200&h=1200&rs=1&pid=ImgDetMain"
-              alt="Adresse" style="height: 20px; margin-right: 10px; margin-top: 2px;">
-            <div>
-              <div>13 Route d'Aixe, 87420<br>Saint-Victur</div>
-            </div>
-=======
   <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-auto">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center flex-wrap text-center text-md-start">
@@ -192,7 +154,6 @@
           <div>
             <div>13 Route d'Aixe, 87420</div>
             <div>Saint-Victur</div>
->>>>>>> d618cfde80d5854b5405a044ed8aa69f31a8eeef
           </div>
         </div>
 

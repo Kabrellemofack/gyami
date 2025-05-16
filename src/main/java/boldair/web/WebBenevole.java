@@ -1,0 +1,91 @@
+package boldair.web;
+
+import boldair.dao.DaoBenevole;
+import boldair.data.Benevole;
+import boldair.util.Alert;
+import boldair.util.Paging;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+@Controller
+@RequestMapping("/benevole")
+public class WebBenevole {
+
+    @Autowired
+    private DaoBenevole daoBenevole;
+
+    @ModelAttribute
+    public Paging getPaging(@ModelAttribute("pagingBenevole") Paging paging) {
+        return paging;
+    }
+
+    // -------- Liste des bénévoles
+    @GetMapping("/list")
+    public String list(Paging paging, Model model) {
+        Page<Benevole> page = getPage(paging);
+
+        model.addAttribute("list", page.getContent());
+        model.addAttribute("totalItems", page.getTotalElements());
+        model.addAttribute("totalPages", page.getTotalPages());
+        return "benevole/list";
+    }
+
+    // -------- Formulaire d'ajout / modification
+    @GetMapping("/form")
+    public String edit(@RequestParam(required = false) String matricule, Model model) {
+        Benevole benevole;
+        if (matricule == null) {
+            benevole = new Benevole();  // nouveau bénévole
+        } else {
+            benevole = daoBenevole.findById(matricule).orElseThrow(() -> new IllegalArgumentException("Bénévole introuvable"));
+        }
+        model.addAttribute("item", benevole);
+        return "benevole/form";
+    }
+
+    // -------- Sauvegarde
+    @PostMapping("/form")
+    public String save(@ModelAttribute("item") Benevole benevole, BindingResult result, RedirectAttributes ra) {
+        if (result.hasErrors()) {
+            return "benevole/form";
+        }
+        daoBenevole.save(benevole);
+        ra.addFlashAttribute("alert", new Alert(Alert.Color.SUCCESS, "Bénévole enregistré avec succès"));
+        return "redirect:/benevole/list";
+    }
+
+    // -------- Suppression
+    @PostMapping("/delete")
+    public String delete(@RequestParam String matricule, Paging paging, Model model) {
+        daoBenevole.deleteById(matricule);
+        model.addAttribute("alert", new Alert(Alert.Color.SUCCESS, "Suppression réussie"));
+        return getListContent(paging, model);
+    }
+
+
+    // -------- Méthodes auxiliaires
+    private Page<Benevole> getPage(Paging paging) {
+        var pageable = PageRequest.of(paging.getPageNum() - 1, paging.getPageSize());
+
+        if (paging.getSearch() == null || paging.getSearch().isBlank()) {
+            return daoBenevole.findAll(pageable);
+        } else {
+            return daoBenevole.findByNomContainingIgnoreCaseOrEmailContainingIgnoreCase(
+                    paging.getSearch(), paging.getSearch(), pageable);
+        }
+    }
+
+    private String getListContent(Paging paging, Model model) {
+        Page<Benevole> page = getPage(paging);
+        model.addAttribute("list", page.getContent());
+        model.addAttribute("totalItems", page.getTotalElements());
+        model.addAttribute("totalPages", page.getTotalPages());
+        return "benevole/list :: #dynamic_view";
+    }
+}
