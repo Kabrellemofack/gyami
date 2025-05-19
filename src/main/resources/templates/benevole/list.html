@@ -4,7 +4,7 @@
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../static/css/styles.css" />
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
 </head>
 
 <body>
@@ -15,11 +15,30 @@
     <h2 class="mb-4 text-center">Liste des Bénévoles</h2>
 
     <div class="mx-auto" style="max-width: 90%;">
-      <div th:replace="~{_fragments/component :: list_control_panel(@{/benevole/form}, 'pagingBenevole')}"></div>
+
+      <!-- Panel de contrôle de la liste -->
+
 
       <div id="dynamic_view">
 
+        <!-- Si la liste des bénévoles est non vide -->
         <div th:if="${list.size() > 0}">
+
+          <!-- Formulaire de recherche -->
+          <form th:action="@{/benevole/list}" method="get" class="input-group mb-3">
+
+            <input type="text" name="search" class="form-control" placeholder="Rechercher par nom..." />
+            <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+            <!-- Bouton Ajouter un bénévole -->
+
+          </form>
+          <div class="mb-3 text-end">
+            <a href="/benevole/form" class="btn btn-success">
+              <i class="bi bi-plus-circle"></i> Ajouter un bénévole
+            </a>
+          </div>
+
+          <!-- Tableau des bénévoles -->
           <table class="mt-2 mb-3 mx-auto table table-sm table-hover table-striped align-middle">
             <thead class="table-info">
               <tr>
@@ -30,27 +49,34 @@
                 <th>Téléphone</th>
                 <th>Email</th>
                 <th>Type</th>
-                <th>Poste</th>
+
                 <th class="text-center">Actions</th>
               </tr>
             </thead>
+
             <tbody>
+              <!-- Itération sur la liste des bénévoles -->
               <tr th:each="item : ${list}" th:object="${item}">
                 <td th:text="*{matricule}"></td>
                 <td th:text="*{nom}"></td>
                 <td th:text="*{prenom}"></td>
-                <td th:text="*{dateNaissance}"></td>
-                <td th:text="*{telephone}"></td>
-                <td th:text="*{mail}"></td>
-                <td th:text="*{typeBenevole} ? 'Permanent' : 'Temporaire'"></td>
-                <td th:text="*{poste != null ? poste.nom : 'Non attribué'}"></td>
-                <td class="py-0 text-center" style="font-size: 1.2rem;">
-                  <!-- Modifier -->
-                  <a title="Modifier" th:href="@{/benevole/form(id=*{id})}" class="text-secondary bi-pencil-square"></a>
+                <td
+                  th:text="${item.dateNaissance != null} ? ${#temporals.format(item.dateNaissance, 'dd/MM/yyyy')} : '—'">
+                </td>
 
-                  <!-- Supprimer -->
-                  <a title="Supprimer" th:data-id="*{id}" th:data-name="*{nom}" onclick="confirm_delete(this)"
+                <td th:text="*{telephone}"></td>
+                <td th:text="*{email}"></td>
+                <td th:text="*{typeBenevole} ? 'Permanent' : 'Temporaire'"></td>
+
+                <td class="py-0 text-center" style="font-size: 1.2rem;">
+                  <!-- Lien pour modifier -->
+                  <a title="Modifier" th:href="@{/benevole/form(matricule=*{matricule})}"
+                    class="text-secondary bi-pencil-square"></a>
+
+                  <!-- Lien pour supprimer -->
+                  <a title="Supprimer" th:data-id="*{matricule}" th:data-name="*{nom}" onclick="confirm_delete(this)"
                     class="text-secondary bi-trash3" style="cursor:pointer;"></a>
+
                 </td>
               </tr>
             </tbody>
@@ -62,7 +88,7 @@
           </div>
         </div>
 
-        <!-- Liste vide -->
+        <!-- Si la liste est vide -->
         <div th:unless="${list.size() > 0}" class="my-5 text-center fw-semibold">
           Aucun bénévole trouvé !
         </div>

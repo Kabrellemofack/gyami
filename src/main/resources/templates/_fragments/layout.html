@@ -68,39 +68,40 @@
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
               <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
             </li>
+            <<<<<<< HEAD=======>>>>>>> main
+              <!-- Item de menu simple -->
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
+              </li>
 
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
-            </li>
+              <!-- Item de menu simple -->
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/poste/list}" class="nav-link">Postes</a>
+              </li>
 
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/poste/list}" class="nav-link">Postes</a>
-            </li>
-
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/galerie/list}" class="nav-link">Galerie</a>
-            </li>
+              <!-- Item de menu simple -->
+              <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/galerie/list}" class="nav-link">Galerie</a>
+              </li>
 
 
-            <!-- Liste déroulante A Propos -->
-            <li class="nav-item dropdown">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a th:href="@{/}" class="dropdown-item">Accueil</a>
-                </li>
+              <!-- Liste déroulante A Propos -->
+              <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a th:href="@{/}" class="dropdown-item">Accueil</a>
+                  </li>
 
-                <li>
-                  <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
-                </li>
-                <li>
-                  <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
-                </li>
-              </ul>
-            </li> <!-- Fin Liste déroulante A Propos -->
+                  <li>
+                    <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
+                  </li>
+                  <li>
+                    <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
+                  </li>
+
+                </ul>
+              </li> <!-- Fin Liste déroulante A Propos -->
 
           </ul> <!-- Fin Partie gauche de la section escamotable -->
 
@@ -120,6 +121,7 @@
                 <li sec:authorize="isAuthenticated()">
                   <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
                 </li>
+
               </ul>
             </li> <!-- Fin Liste déroulante Utilisateur -->
           </ul> <!-- Fin Partie droite de la section escamotable -->
