@@ -59,11 +59,11 @@ CREATE TABLE compte(
 );
 
 CREATE TABLE actualite(
-   idAdmin VARCHAR(50),
-   titreActualite VARCHAR(50) NOT NULL,
-   Description VARCHAR(8000),
+   id_actualite SERIAL,
+   titre_actualite VARCHAR(50) NOT NULL,
+   Desc VARCHAR(8000),
    Matricule VARCHAR(250) NOT NULL,
-   PRIMARY KEY(idAdmin),
+   PRIMARY KEY(id_actualite),
    FOREIGN KEY(Matricule) REFERENCES Benevole(Matricule)
 );
 
@@ -86,7 +86,7 @@ CREATE TABLE Participant(
 CREATE TABLE Epreuve(
    Num_Epreuve VARCHAR(150),
    Point_Depart VARCHAR(250) NOT NULL,
-   Point_d_arrivée VARCHAR(250) NOT NULL,
+   Point_d_arrivï¿½e VARCHAR(250) NOT NULL,
    HeureDepart TIME NOT NULL,
    Tarif NUMERIC(15,2) NOT NULL,
    NbPlacesmaxi INTEGER NOT NULL,
