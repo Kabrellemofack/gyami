@@ -28,6 +28,21 @@
     <form th:action="@{/benevole/form}" th:object="${item}" method="post">
 
 
+      <!-- Champ matricule masqué -->
+      <input type="hidden" th:field="*{id}" />
+
+      <!-- Champ Matricule -->
+      <!-- Affiche le matricule uniquement si le bénévole existe déjà -->
+      <div class="row my-4" th:if="${item.id != null}">
+        <div class="col-12 col-xl-4">
+          <label for="matricule" class="col-form-label">Matricule</label>
+        </div>
+        <div class="col">
+          <input type="text" th:field="*{matricule}" class="form-control" readonly />
+        </div>
+      </div>
+
+
 
       <!-- Nom -->
       <div class="row my-4">

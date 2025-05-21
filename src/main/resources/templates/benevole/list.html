@@ -42,6 +42,7 @@
           <table class="mt-2 mb-3 mx-auto table table-sm table-hover table-striped align-middle">
             <thead class="table-info">
               <tr>
+
                 <th>Matricule</th>
                 <th>Nom</th>
                 <th>Prénom</th>
@@ -57,6 +58,7 @@
             <tbody>
               <!-- Itération sur la liste des bénévoles -->
               <tr th:each="item : ${list}" th:object="${item}">
+
                 <td th:text="*{matricule}"></td>
                 <td th:text="*{nom}"></td>
                 <td th:text="*{prenom}"></td>
@@ -70,11 +72,10 @@
 
                 <td class="py-0 text-center" style="font-size: 1.2rem;">
                   <!-- Lien pour modifier -->
-                  <a title="Modifier" th:href="@{/benevole/form(matricule=*{matricule})}"
-                    class="text-secondary bi-pencil-square"></a>
+                  <a title="Modifier" th:href="@{/benevole/form(id=*{id})}" class="text-secondary bi-pencil-square"></a>
 
                   <!-- Lien pour supprimer -->
-                  <a title="Supprimer" th:data-id="*{matricule}" th:data-name="*{nom}" onclick="confirm_delete(this)"
+                  <a title="Supprimer" th:data-id="*{id}" th:data-name="*{nom}" onclick="confirm_delete(this)"
                     class="text-secondary bi-trash3" style="cursor:pointer;"></a>
 
                 </td>
