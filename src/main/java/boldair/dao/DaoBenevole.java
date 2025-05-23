@@ -9,7 +9,7 @@ import org.springframework.lang.NonNull;
 
 import java.util.List;
 
-public interface DaoBenevole extends CrudRepository<Benevole, String> {
+public interface DaoBenevole extends CrudRepository<Benevole, Long> {
 
     // Récupérer tous les bénévoles (sans pagination)
     @NonNull
@@ -27,9 +27,11 @@ public interface DaoBenevole extends CrudRepository<Benevole, String> {
     );
 
     // Vérification d’unicité du nom (utile pour formulaire d'édition)
-    @Query("SELECT COUNT(*) FROM benevole WHERE nom = :nom AND matricule = :matricule")
-    int countByNomAndNotId(String nom, String matricule);
+    @Query("SELECT COUNT(*) FROM benevole WHERE nom = :nom AND id <> COALESCE(:id, 0)")
+    int countByNomAndNotId(String nom,Long id);
 
     // Variante avec les méthodes conventionnelles Spring Data
-    int countByNomAndMatriculeNot(String nom, String matricule);
+    int countByNomAndMatriculeNot(String nom, Long id);
+    
+   
 }
