@@ -12,28 +12,25 @@ import java.util.List;
 
 public interface DaoBenevole extends CrudRepository<Benevole, Long> {
 
-    // Récupérer tous les bénévoles (sans pagination)
-    @NonNull
-    List<Benevole> findAll();
+	// Récupérer tous les bénévoles (sans pagination)
+	@NonNull
+	List<Benevole> findAll();
 
-    // Récupérer tous les bénévoles avec pagination
-    Page<Benevole> findAll(Pageable pageable);
+	// Récupérer tous les bénévoles avec pagination
+	Page<Benevole> findAll( Pageable pageable );
 
-    // Rechercher un bénévole par nom exact
-    Benevole findByNom(String nom);
+	// Rechercher un bénévole par nom exact
+	Benevole findByNom( String nom );
 
-    // Rechercher par nom ou email (recherche floue, insensible à la casse)
-    Page<Benevole> findByNomContainingIgnoreCaseOrEmailContainingIgnoreCase(
-        String nom, String email, Pageable pageable
-    );
+	// Rechercher par nom ou email (recherche floue, insensible à la casse)
+	Page<Benevole> findByNomContainingIgnoreCaseOrEmailContainingIgnoreCase(
+			String nom, String email, Pageable pageable );
 
-    // Vérification d’unicité du nom (utile pour formulaire d'édition)
-    @Query("SELECT COUNT(*) FROM benevole WHERE nom = :nom AND id = :id")
-    int countByNomAndNotId(String nom, String matricule);
+	// Vérification d’unicité du nom (utile pour formulaire d'édition)
+	@Query( "SELECT COUNT(*) FROM benevole WHERE nom = :nom AND id <> COALESCE(:id, 0)" )
+	int countByNomAndNotId( String nom, Long id );
 
-    // Variante avec les méthodes conventionnelles Spring Data
-    int countByNomAndMatriculeNot(String nom, String matricule);
+	// Variante avec les méthodes conventionnelles Spring Data
+	int countByNomAndMatriculeNot( String nom, Long id );
 
-	Page<Benevole> findByNomContainingIgnoreCaseOrEmailContainingIgnoreCase( String search, String search2,
-			PageRequest pageable );
 }
