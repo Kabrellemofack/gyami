@@ -1,6 +1,8 @@
 package boldair.data;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
@@ -9,8 +11,12 @@ import org.springframework.data.relational.core.mapping.Table;
 @Table("benevole")
 public class Benevole {
 	@Id
+	@Column(value = "id")
+	private long id;
+	
 	 @Column(value = "matricule")
-    private String matricule;
+	 private String matricule;
+	
 
 	 @Column(value = "nom")
     private String nom;
@@ -29,9 +35,13 @@ public class Benevole {
 	 public Benevole() {
 		 
 	 }
-	public Benevole( String matricule, String nom, String prenom, LocalDate dateNaissance, String telephone, String email,
+	// @ManyToMany(mappedBy = "benevole")
+	   // private Set<Poste> postse = new HashSet<>();
+	 
+	public Benevole( Long id, String matricule, String nom, String prenom, LocalDate dateNaissance, String telephone, String email,
 			Boolean typeBenevole ) {
 		super();
+		this.id = id;
 		this.matricule = matricule;
 		this.nom = nom;
 		this.prenom = prenom;
@@ -45,6 +55,7 @@ public class Benevole {
 	}
 	public void setMatricule( String matricule ) {
 		this.matricule = matricule;
+		
 	}
 	public String getNom() {
 		return nom;
@@ -81,6 +92,14 @@ public class Benevole {
 	}
 	public void setTypeBenevole( Boolean typeBenevole ) {
 		this.typeBenevole = typeBenevole;
+	}
+	public boolean remove( Benevole benevole ) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	public void add( Benevole benevole ) {
+		// TODO Auto-generated method stub
+		
 	}
 
 

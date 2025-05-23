@@ -29,7 +29,6 @@ public class WebBenevole {
     @GetMapping("/list")
     public String list(Paging paging, Model model) {
         Page<Benevole> page = getPage(paging);
-
         model.addAttribute("list", page.getContent());
         model.addAttribute("totalItems", page.getTotalElements());
         model.addAttribute("totalPages", page.getTotalPages());
@@ -38,12 +37,13 @@ public class WebBenevole {
 
     // -------- Formulaire d'ajout / modification
     @GetMapping("/form")
-    public String edit(@RequestParam(required = false) String matricule, Model model) {
+    public String edit(@RequestParam(required = false) Long id, Model model) {
         Benevole benevole;
-        if (matricule == null) {
+        if (id == null) {
             benevole = new Benevole();  // nouveau bénévole
         } else {
-            benevole = daoBenevole.findById(matricule).orElseThrow(() -> new IllegalArgumentException("Bénévole introuvable"));
+            benevole = daoBenevole.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Bénévole introuvable"));
         }
         model.addAttribute("item", benevole);
         return "benevole/form";
@@ -62,12 +62,15 @@ public class WebBenevole {
 
     // -------- Suppression
     @PostMapping("/delete")
-    public String delete(@RequestParam String matricule, Paging paging, Model model) {
-        daoBenevole.deleteById(matricule);
-        model.addAttribute("alert", new Alert(Alert.Color.SUCCESS, "Suppression réussie"));
+    public String delete(@RequestParam Long id, Paging paging, Model model) {
+        if (daoBenevole.existsById(id)) {
+            daoBenevole.deleteById(id);
+            model.addAttribute("alert", new Alert(Alert.Color.SUCCESS, "Suppression réussie"));
+        } else {
+            model.addAttribute("alert", new Alert(Alert.Color.DANGER, "Bénévole introuvable"));
+        }
         return getListContent(paging, model);
     }
-
 
     // -------- Méthodes auxiliaires
     private Page<Benevole> getPage(Paging paging) {

@@ -1,11 +1,14 @@
 package boldair.data;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
 
 public class Galerie {
     @Id
     private Long id;
+    @Column(value = "nomsection")
     private String nomSection;
+    @Column(value = "cheminimage")
     private String cheminImage;
 
     // Getters et Setters

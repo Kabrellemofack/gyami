@@ -4,7 +4,7 @@
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../static/css/styles.css" />
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
 </head>
 
 <body>
@@ -14,13 +14,28 @@
   <section class="container my-4">
     <h2 class="mb-4 text-center">Liste des Postes</h2>
 
-    <div class="mx-auto" style="max-width: 30rem;">
-      <!-- Panneau de contrôle de la liste -->
-      <div th:replace="~{_fragments/component :: list_control_panel(@{/poste/form}, 'pagingPoste')}"></div>
+    <div class="mx-auto" style="max-width: 90%;">
 
+      <!-- Formulaire de recherche et filtres -->
+      <form th:action="@{/poste/list}" method="get" class="input-group mb-3">
+        <input type="text" name="search" th:value="${search}" class="form-control"
+          placeholder="Rechercher par nom ou horaire..." />
+        <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+
+
+      </form>
+
+      <!-- Bouton Ajouter -->
+      <div class="mb-3 text-end">
+        <a href="/poste/form" class="btn btn-success">
+          <i class="bi bi-plus-circle"></i> Ajouter un poste
+        </a>
+      </div>
+
+      <!-- Zone dynamique -->
       <div id="dynamic_view">
 
-        <!-- Affichage si liste non vide -->
+        <!-- Si la liste n'est pas vide -->
         <div th:if="${list.size() > 0}">
           <table class="mt-2 mb-3 mx-auto table table-sm table-hover table-striped align-middle">
             <thead class="table-info">
@@ -40,7 +55,6 @@
                   <!-- Modifier -->
                   <a title="Modifier" th:href="@{/poste/form(id=*{id})}"
                     class="text-secondary bi-pencil-square"></a>&nbsp;
-
                   <!-- Supprimer -->
                   <a title="Supprimer" th:data-id="*{id}" th:data-name="*{nom}" onclick="confirm_delete(this)"
                     class="text-secondary bi-trash3" style="cursor:pointer;"></a>
@@ -49,13 +63,13 @@
             </tbody>
           </table>
 
-          <!-- Barre de pagination -->
+          <!-- Pagination -->
           <div
             th:replace="~{_fragments/component :: paging_navbar(@{/poste/list/content}, 'pagingPoste', '#dynamic_view', true)}">
           </div>
         </div>
 
-        <!-- Affichage si liste vide -->
+        <!-- Si la liste est vide -->
         <div th:unless="${list.size() > 0}" class="my-5 text-center fw-semibold">
           Aucun poste trouvé !
         </div>
@@ -70,8 +84,6 @@
   <div th:replace="~{_fragments/component :: confirm_delete(@{/poste/delete}, '#dynamic_view')}"></div>
 
   <footer th:replace="~{_fragments/layout :: footer}"></footer>
-
-  <!-- Scripts définis dans le layout -->
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
 
 </body>

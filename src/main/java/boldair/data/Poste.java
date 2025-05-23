@@ -1,5 +1,8 @@
 package boldair.data;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
@@ -18,7 +21,16 @@ public class Poste {
 	@Column( value = "nombre_de_places" )
 	private Integer nombreDePlaces;
 
-	// Constructeurs, getters et setters
+	
+	/*  @ManyToMany
+	    @JoinTable(
+	        name = "poste_benevole",
+	        joinColumns = @JoinColumn(name = "id"),
+	        inverseJoinColumns = @JoinColumn(name = "matricule")
+	    )
+	    private Set<Benevole> benevoles = new HashSet<>();
+	*/
+	  // Constructeurs, getters et setters
 	public Poste() {
 	}
 
@@ -60,4 +72,22 @@ public class Poste {
 	public void setHoraireDintervention( String horaireDintervention ) {
 		this.horaireDintervention = horaireDintervention;
 	}
+	// Méthode pour ajouter un bénévole et décrémenter les places disponibles
+    public boolean ajouterBenevole(Benevole benevole) {
+        if (nombreDePlaces > 0) {
+            benevole.add(benevole);
+            nombreDePlaces--;
+            return true;
+        }
+        return false;
+    }
+    
+    // Méthode pour retirer un bénévole et incrémenter les places disponibles
+    public boolean retirerBenevole(Benevole benevole) {
+        if (benevole.remove(benevole)) {
+            nombreDePlaces++;
+            return true;
+        }
+        return false;
+    }
 }
