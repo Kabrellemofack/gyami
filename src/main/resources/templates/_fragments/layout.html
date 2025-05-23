@@ -78,7 +78,18 @@
               <a th:href="@{/poste/list}" class="nav-link">Postes</a>
             </li>
 
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Actualite</a>
+              <ul class="dropdown-menu">
 
+                <li>
+                  <a th:href="@{/actualite/form}" class="dropdown-item">creer une actualite</a>
+                </li>
+                <li>
+                  <a th:href="@{/actualite/list}" class="dropdown-item">consulter les actualites</a>
+                </li>
+              </ul>
+            </li>
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
@@ -130,7 +141,7 @@
   <!--  -->
   <!-- Fragment Pied de page -->
   <!--  -->
-  <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-auto">
+  <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-5 ">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center flex-wrap text-center text-md-start">
 

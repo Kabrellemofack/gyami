@@ -57,13 +57,11 @@ CREATE TABLE compte (
    role_admin BOOLEAN NOT NULL DEFAULT FALSE
 );
 
--- Table actualite
-CREATE TABLE actualite (
-   idAdmin VARCHAR(50) PRIMARY KEY,
-   titreActualite VARCHAR(50) NOT NULL,
-   Description VARCHAR(8000),
-   Matricule VARCHAR(10) NOT NULL,
-   FOREIGN KEY(Matricule) REFERENCES Benevole(Matricule)
+CREATE TABLE actualite(
+   id_actualite SERIAL,
+   titre_actualite VARCHAR(50) NOT NULL,
+   description VARCHAR(8000),
+   PRIMARY KEY(id_actualite)
 );
 
 -- Table Participant
