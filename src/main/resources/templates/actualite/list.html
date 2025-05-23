@@ -1,30 +1,17 @@
 <!DOCTYPE html>
-<html th:with="tabTitle='Listes Des Actualites'" lang="fr">
+<html xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+<head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../static/css/styles.css" />
+  <title>Liste des Actualités</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
 
 <body>
   <div class="container mt-4">
-    <!-- Message flash -->
-    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <h2 class="mb-4">Actualités (Administration)</h2>
+    <a href="/actualite/form" class="btn btn-success mb-3">Nouvelle Actualité</a>
 
-    <h1>Liste des Actualités</h1>
-
-    <!-- Barre de recherche -->
-    <form class="mb-4">
-      <div class="input-group">
-        <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Rechercher...">
-        <button type="submit" class="btn btn-primary">Rechercher</button>
-        <a href="/actualite/form" class="btn btn-success">Nouvelle Actualité</a>
-      </div>
-    </form>
-
-    <!-- Tableau des actualités -->
     <table class="table table-striped">
       <thead>
         <tr>
@@ -38,42 +25,14 @@
           <td th:text="${actu.titreActualite}"></td>
           <td th:text="${#strings.abbreviate(actu.description, 100)}"></td>
           <td>
-            <a th:href="@{/actualite/form(id=${actu.idAdmin})}" class="btn btn-sm btn-warning">Modifier</a>
-            <a th:href="@{/actualite/delete(id=${actu.idAdmin})}" class="btn btn-sm btn-danger"
-              onclick="return confirm('Supprimer cette actualité?')">Supprimer</a>
+            <a th:href="@{/actualite/form(id=${actu.idActualite})}" class="btn btn-sm btn-primary">Modifier</a>
+            <a th:href="@{/actualite/delete(id=${actu.idActualite})}" class="btn btn-sm btn-danger"
+              onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette actualité ?')">Supprimer</a>
           </td>
         </tr>
       </tbody>
     </table>
-
-    <!-- Pagination -->
-    <nav th:if="${totalPages > 1}">
-      <ul class="pagination">
-        <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
-          <a class="page-link" th:href="@{/actualite/list(page=1, search=${search})}">Premier</a>
-        </li>
-        <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
-          <a class="page-link" th:href="@{/actualite/list(page=${currentPage - 1}, search=${search})}">Précédent</a>
-        </li>
-        <li class="page-item" th:each="i : ${#numbers.sequence(1, totalPages)}"
-          th:classappend="${i == currentPage} ? 'active'">
-          <a class="page-link" th:href="@{/actualite/list(page=${i}, search=${search})}" th:text="${i}"></a>
-        </li>
-        <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
-          <a class="page-link" th:href="@{/actualite/list(page=${currentPage + 1}, search=${search})}">Suivant</a>
-        </li>
-        <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
-          <a class="page-link" th:href="@{/actualite/list(page=${totalPages}, search=${search})}">Dernier</a>
-        </li>
-      </ul>
-    </nav>
   </div>
-  <!-- -->
-  <footer th:replace="~{_fragments/layout :: footer}"></footer>
-
-  <!-- Scripts définis dans le layout -->
-  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
-
 </body>
 
 </html>

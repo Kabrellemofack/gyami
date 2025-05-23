@@ -60,10 +60,8 @@ CREATE TABLE compte (
 CREATE TABLE actualite(
    id_actualite SERIAL,
    titre_actualite VARCHAR(50) NOT NULL,
-   Desc VARCHAR(8000),
-   Matricule VARCHAR(250) NOT NULL,
-   PRIMARY KEY(id_actualite),
-   FOREIGN KEY(Matricule) REFERENCES Benevole(Matricule)
+   description VARCHAR(8000),
+   PRIMARY KEY(id_actualite)
 );
 
 -- Table Participant
