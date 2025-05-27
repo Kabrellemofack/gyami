@@ -16,6 +16,9 @@
   <title th:text="(${! #strings.isEmpty(titre)} ?  ${titre} + ' - ' : '' ) + 'La Cantine'">La Cantine</title>
   <link rel="stylesheet" th:href="@{/css/styles.css}" />
   <script th:src="@{/lib/jquery/jquery.min.js}"></script>
+  <th:block th:if="${extraCss != null}">
+    <link rel="stylesheet" th:href="@{${extraCss}}" />
+  </th:block>
 </head> <!-- Fin Fragment Head -->
 
 
@@ -27,7 +30,7 @@
 
   <header th:fragment="header" class="sticky-top">
     <!-- Barre de navigation -->
-    <nav class="p-0 navbar navbar-expand-md bg-info xnavbar-dark">
+    <nav class="p-0 navbar navbar-expand-md   xnavbar-dark custumize ">
       <div class=" container-fluid">
 
         <!-- Logo et nom du site -->
@@ -37,7 +40,7 @@
             <img class="img-fluid" th:src="@{/img/logo.jpg}" style="height:45px; width:45px; border-radius: 50%;">
 
           </picture>
-          <span class="xtext-primary xfw-bold" style="color: navy;">CKC • Bol d'Air</span>
+          <span class="xtext-primary xfw-bold" style="color: rgb(220, 220, 236);">CKC • Bol d'Air</span>
         </a>
 
         <!-- Bouton menu -->
@@ -52,47 +55,25 @@
           <ul class="navbar-nav">
 
             <!-- Liste déroulante Gestion -->
-            <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Gestion</a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a th:href="@{/compte/list}" class="dropdown-item">Comptes</a>
-                </li>
-
-              </ul>
-
-
-            </li> <!-- Fin Liste déroulante Gestion -->
 
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/compte/list}" class="nav-link">Comptes</a>
+              <a th:href="@{/compte/list}" class="nav-link text-light">Comptes</a>
             </li>
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/benevole/list}" class="nav-link">Benevoles</a>
+              <a th:href="@{/benevole/list}" class="nav-link text-light">Benevoles</a>
             </li>
 
             <!-- Item de menu simple -->
             <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/poste/list}" class="nav-link">Postes</a>
+              <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
             </li>
 
-            <li class="nav-item dropdown">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Actualite</a>
-              <ul class="dropdown-menu">
 
-                <li>
-                  <a th:href="@{/actualite/form}" class="dropdown-item">creer une actualite</a>
-                </li>
-                <li>
-                  <a th:href="@{/actualite/list}" class="dropdown-item">consulter les actualites</a>
-                </li>
-              </ul>
-            </li>
             <!-- Liste déroulante A Propos -->
-            <li class="nav-item dropdown">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">A propos</a>
+            <li class="nav-item dropdown ">
+              <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">A propos</a>
               <ul class="dropdown-menu">
                 <li>
                   <a th:href="@{/}" class="dropdown-item">Accueil</a>
@@ -112,19 +93,23 @@
 
           <!-- Partie droite de la section escamotable -->
           <ul class=" navbar-nav ms-auto">
+            <!-- ici je test la partie acceuil-->
+
+
+
 
             <!-- Liste déroulante Utilisateur -->
             <li class="nav-item dropdown text-md-end" style="min-width: 8rem;">
-              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <a class="nav-link dropdown-toggle bg-success" href="#" role="button" data-bs-toggle="dropdown">
                 <i class="bi-person-circle">&nbsp;</i>
                 <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
               </a>
-              <ul class="dropdown-menu">
+              <ul class="dropdown-menu  text-light">
                 <li sec:authorize="isAnonymous()">
-                  <a th:href="@{/connexion}" class="dropdown-item">Se connecter</a>
+                  <a th:href="@{/connexion}" class="dropdown-item ">Se connecter</a>
                 </li>
                 <li sec:authorize="isAuthenticated()">
-                  <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
+                  <a th:href="@{/logout?continue}" class="dropdown-item ">Déconnexion</a>
                 </li>
 
               </ul>
@@ -135,8 +120,53 @@
 
       </div> <!-- Fin container-fluid -->
     </nav> <!-- Fin Barre de navigation -->
-  </header> <!-- Fin Fragment En-tête de page - Barre de naviation -->
+  </header> <!-- Fin Fragment En-tête de page - Barre de naviation th:unless="${#authorization.isAuthenticated()}"-->
+  <section class="container-fluid my-3 " th:fragment="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="card text-start  shadow mt-1 bg-secondary sdk">
+            <div class="card-body">
+              <h4 class="card-title">
+                <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
+              </h4>
+              <p class="card-text text-light">La Ville de Limoges vous souhaites la bienvenu a la competition
+                Bol d'Air 2025
+              </p>
+            </div>
 
+          </div>
+          <div class="card text-start  shadow mt-1 bg-secondary sdk">
+            <div class="card-body">
+              <h4 class="card-title">
+                <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
+              </h4>
+              <p class="card-text">
+              <p class="text-light"><em>pour les actualites suivez le </em> <a href="#"> lien </a> </p>
+              </p>
+            </div>
+
+          </div>
+          <div class="card text-start  shadow mt-1 bg-secondary sdk">
+            <div class="card-body">
+              <h4 class="card-title">
+                <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
+              </h4>
+              <p class="card-text">La localite de Limoges vous souhaites la bien venu dans sa competition quiss
+                etiendra
+                du au ..</p>
+            </div>
+
+          </div>
+
+
+        </div>
+        <div class="col-md-8  shadow bg-dark">
+          <img class=" " th:src="@{/img/logo.jpg}" style="width: 500px;height: 400px;">
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!--  -->
   <!-- Fragment Pied de page -->
