@@ -62,7 +62,7 @@ public class WebGalerie {
         // Téléversement du fichier image
         if (!file.isEmpty()) {
             String fileName = System.currentTimeMillis() + "_" + file.getOriginalFilename();
-            Path uploadDir = Paths.get("src/main/resources/static/images");
+            Path uploadDir = Paths.get("C:\\projet\\boldair\\src\\main\\resources\\static\\images");
 
             if (!Files.exists(uploadDir)) {
                 Files.createDirectories(uploadDir);

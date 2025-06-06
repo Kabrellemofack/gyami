@@ -1,8 +1,5 @@
 package boldair.data;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
@@ -12,7 +9,7 @@ public class Poste {
 
 	@Id
 
-	private Integer	id;
+	private Long	id;
 	private String	nom;
 
 	@Column( value = "horaire_d_intervention" )
@@ -22,30 +19,22 @@ public class Poste {
 	private Integer nombreDePlaces;
 
 	
-	/*  @ManyToMany
-	    @JoinTable(
-	        name = "poste_benevole",
-	        joinColumns = @JoinColumn(name = "id"),
-	        inverseJoinColumns = @JoinColumn(name = "matricule")
-	    )
-	    private Set<Benevole> benevoles = new HashSet<>();
-	*/
-	  // Constructeurs, getters et setters
+	// Constructeurs, getters et setters
 	public Poste() {
 	}
 
-	public Poste( Integer id, String nom, Integer nombreDePlaces, String horaireDintervention ) {
+	public Poste( Long id, String nom, Integer nombreDePlaces, String horaireDintervention ) {
 		this.id = id;
 		this.nom = nom;
 		this.nombreDePlaces = nombreDePlaces;
 		this.horaireDintervention = horaireDintervention;
 	}
 
-	public Integer getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId( Integer id ) {
+	public void setId( Long id ) {
 		this.id = id;
 	}
 
@@ -72,22 +61,7 @@ public class Poste {
 	public void setHoraireDintervention( String horaireDintervention ) {
 		this.horaireDintervention = horaireDintervention;
 	}
-	// Méthode pour ajouter un bénévole et décrémenter les places disponibles
-    public boolean ajouterBenevole(Benevole benevole) {
-        if (nombreDePlaces > 0) {
-            benevole.add(benevole);
-            nombreDePlaces--;
-            return true;
-        }
-        return false;
-    }
-    
-    // Méthode pour retirer un bénévole et incrémenter les places disponibles
-    public boolean retirerBenevole(Benevole benevole) {
-        if (benevole.remove(benevole)) {
-            nombreDePlaces++;
-            return true;
-        }
-        return false;
-    }
+
+	
+	
 }

@@ -1,8 +1,6 @@
 package boldair.data;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
@@ -39,5 +37,14 @@ public class Benevole {
 	@Column( value = "type_benevole" )
 
 	private Boolean		typeBenevole;
+
+	public boolean remove( Benevole benevole ) {
+
+		return false;
+	}
+
+	public void add( Benevole benevole ) {
+
+	}
 
 }
