@@ -285,4 +285,83 @@ body {
 .fondu-out {
   opacity: 0;
   transition: opacity 0.4s ease-out;
+
+}
+
+/* Carte style glass vert */
+.glass-green {
+  background: rgba(0, 128, 0, 0.2);
+  border: 1px solid rgba(0, 255, 128, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-green:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 255, 128, 0.3);
+}
+
+/* Image stylisée */
+.image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  transition: transform 0.5s ease;
+}
+
+.styled-logo {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 255, 128, 0.2);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.styled-logo:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+.carousel-img {
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  filter: brightness(0.95) contrast(1.1);
+  transition: transform 0.5s ease;
+}
+
+.carousel-img:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.styled-logo {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s ease;
+}
+
+.styled-logo:hover {
+  transform: scale(1.05);
+
 }

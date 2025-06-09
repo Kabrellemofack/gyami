@@ -8,20 +8,14 @@
 </head>
 
 <body>
-
   <!-- En-tête -->
   <header th:replace="~{_fragments/layout :: header }"></header>
-
   <section class="container my-4">
-
     <h2 class="mb-4 text-center">Poste</h2>
-
     <div class="mt-lg-5 mx-auto" style="max-width: 23rem;">
-
       <form th:action="@{/poste/form}" th:object="${item}" method="post">
         <!-- Champs caché : ID -->
         <input type="hidden" th:field="*{id}" />
-
         <!-- Nom -->
         <div class="row my-4">
           <div class="col-12 col-xl-4">
@@ -32,7 +26,6 @@
             <div th:errors="*{nom}" class="text-danger"></div>
           </div>
         </div>
-
         <!-- Nombre de places -->
         <div class="row my-4">
           <div class="col-12 col-xl-4">
@@ -43,7 +36,6 @@
             <div th:errors="*{nombreDePlaces}" class="text-danger"></div>
           </div>
         </div>
-
         <!-- Horaire d'intervention -->
         <div class="row my-4">
           <div class="col-12 col-xl-4">
@@ -54,27 +46,20 @@
             <div th:errors="*{horaireDintervention}" class="text-danger"></div>
           </div>
         </div>
-
         <!-- Boutons -->
         <div class="mt-4 text-center">
           <input type="submit" class="btn btn-primary" value="Valider">
           <a th:href="@{/poste/list}" class="btn btn-outline-secondary">Fermer</a>
         </div>
-
       </form>
     </div>
-
   </section>
-
   <!-- Message d'alerte -->
   <div th:replace="~{_fragments/component :: alert}"></div>
-
   <!-- Pied de page -->
-  <footer th:replace="~{_fragments/layout :: footer}"></footer>
-
+  <!-- <footer th:replace="~{_fragments/layout :: footer}"></footer> -->
   <!-- Scripts -->
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
-
 </body>
 
 </html>

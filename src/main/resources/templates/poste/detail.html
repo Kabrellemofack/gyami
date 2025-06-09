@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/main :: html(~{::div})}">
+
+<body>
+  <div>
+    <h2>Détails du Poste</h2>
+
+    <!-- Carte principale avec infos du poste -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0" th:text="${poste.nom}"></h5>
+      </div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Description :</strong> <span th:text="${poste.description}"></span></p>
+        <p class="mb-1"><strong>Places totales :</strong> <span th:text="${poste.nombrePlacesTotal}"></span></p>
+        <p class="mb-1">
+          <strong>Places disponibles :</strong>
+          <span th:text="${poste.nombrePlacesDisponibles}"></span>
+          <span th:if="${poste.nombrePlacesDisponibles == 0}" class="badge bg-danger">Complet</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Bénévoles assignés -->
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h5 class="mb-0">Bénévoles assignés</h5>
+      </div>
+      <div class="card-body">
+        <div th:if="${poste.benevoles.empty}" class="alert alert-info">
+          Aucun bénévole assigné à ce poste.
+        </div>
+        <ul th:unless="${poste.benevoles.empty}" class="list-group">
+          <li th:each="benevole : ${poste.benevoles}"
+            class="list-group-item d-flex justify-content-between align-items-center">
+            <span th:text="${benevole.nom + ' ' + benevole.prenom}"></span>
+            <form th:action="@{/assignations/retirer}" method="post" class="m-0">
+              <input type="hidden" name="benevoleId" th:value="${benevole.id}">
+              <input type="hidden" name="posteId" th:value="${poste.id}">
+              <button type="submit" class="btn btn-sm btn-danger">Retirer</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Formulaire d’ajout d’un bénévole -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Ajouter un bénévole</h5>
+      </div>
+      <div class="card-body">
+        <div th:if="${poste.nombrePlacesDisponibles == 0}" class="alert alert-warning">
+          Ce poste est complet. Vous ne pouvez pas ajouter de nouveaux bénévoles.
+        </div>
+
+        <form th:unless="${poste.nombrePlacesDisponibles == 0}" th:action="@{/assignations/assigner}" method="post">
+          <input type="hidden" name="posteId" th:value="${poste.id}">
+
+          <div class="mb-3">
+            <label for="benevoleId" class="form-label">Sélectionner un bénévole</label>
+            <select class="form-select" id="benevoleId" name="benevoleId" required>
+              <option value="">-- Choisir un bénévole --</option>
+              <option th:each="b : ${benevolesDispo}" th:value="${b.id}" th:text="${b.nom + ' ' + b.prenom}"
+                th:unless="${poste.benevole.contains(b)}"></option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-success">Assigner</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bouton retour -->
+    <div class="mb-3">
+      <a th:href="@{/postes}" class="btn btn-primary">Retour à la liste</a>
+    </div>
+  </div>
+</body>
+
+</html>

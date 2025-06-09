@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" th:with="tabTitle='Galerie'">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}"></head>
+
+<body>
+
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <section class="container my-4">
+    <h2 class="mb-4 text-center"> Galerie Image</h2>
+    <div class="mx-auto" style="max-width: 30rem;">
+
+      <form th:action="@{/galerie/form}" method="post" enctype="multipart/form-data" th:object="${item}">
+
+        <!-- Liste déroulante des sections -->
+        <div class="mb-3">
+          <label for="section" class="form-label">Section</label>
+          <select class="form-select" id="section" th:field="*{nomSection}">
+            <option value="Les compétitions">Les compétitions</option>
+            <option value="Les stages à la mer">Les stages à la mer</option>
+            <option value="Piscine">Piscine</option>
+            <option value="Crue de la Vienne">Crue de la Vienne</option>
+            <option value="Challenge jeunes">Challenge jeunes</option>
+          </select>
+        </div>
+
+        <!-- Choix de l’image -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Choisir une image</label>
+          <input type="file" id="image" name="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+      </form>
+      <div th:replace="~{_fragments/component :: alert}"></div>
+    </div>
+  </section>
+
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

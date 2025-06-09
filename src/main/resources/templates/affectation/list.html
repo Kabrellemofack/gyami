@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr" th:with="tabTitle='Affectations des bénévoles'">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Select2 CSS + JS -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</head>
+
+<body>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      border-radius: 12px;
+      padding: 25px 30px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 40px;
+      justify-content: space-between;
+    }
+
+    form>div {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #34495e;
+    }
+
+    select,
+    input[type="time"] {
+      padding: 8px 10px;
+      border: 1.8px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    select:focus,
+    input[type="time"]:focus {
+      outline: none;
+      border-color: #12766b;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-add {
+      flex: 0 0 120px;
+      background-color: #27ae60;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-self: flex-end;
+      padding: 10px 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-add:hover {
+      background-color: #219150;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+      font-size: 15px;
+    }
+
+    thead tr {
+      background-color: #12766b;
+      color: white;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+
+    thead th {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    tbody tr {
+      background-color: #ecf0f1;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.05);
+      transition: background-color 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background-color: #d0e7ff;
+    }
+
+    tbody td {
+      padding: 12px 15px;
+      vertical-align: middle;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-delete {
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-delete:hover {
+      background-color: #c0392b;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        flex-direction: column;
+      }
+
+      .btn-add {
+        width: 100%;
+        align-self: stretch;
+      }
+    }
+  </style>
+
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <section class="container">
+    <h2>Affectations des postes aux Bénévoles</h2>
+
+    <!-- <form th:action="@{/affectation/list}" method="get" class="input-group w-100 w-md-50">
+      <input type="text" name="search" th:value="${search}" class="form-control" placeholder="Rechercher par nom .." />
+      <button class="btn btn-outline-secondary" type="submit">Rechercher</button>
+    </form> -->
+    <form th:action="@{/affectation/add}" method="post" novalidate>
+      <div>
+        <label for="selectBenevole">Bénévole</label>
+        <select id="selectBenevole" name="idBenevole" class="form-select" required>
+          <option value="">-- Choisir un bénévole --</option>
+          <option th:each="b : ${benevoles}" th:value="${b.id}" th:text="${b.nom + ' ' + b.prenom}"></option>
+        </select>
+      </div>
+
+      <div>
+        <label for="selectPoste">Poste</label>
+        <select id="selectPoste" name="idPoste" class="form-select" required>
+          <option value="">-- Choisir un poste --</option>
+          <option th:each="p : ${postes}" th:value="${p.id}" th:text="${p.nom}"></option>
+        </select>
+      </div>
+
+      <div>
+        <label for="horaire">Horaire début</label>
+        <input type="time" id="horaire" name="horaire" required />
+      </div>
+
+      <div>
+        <label for="horaire1">Horaire fin</label>
+        <input type="time" id="horaire1" name="horaire1" required />
+      </div>
+
+      <button class="btn-add" type="submit">Ajouter</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Bénévole</th>
+          <th>Type</th>
+          <th>Poste</th>
+          <th>Places restantes</th>
+          <th>Horaire début</th>
+          <th>Horaire fin</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${list}">
+          <td th:text="${a.benevole.nom + ' ' + a.benevole.prenom}"></td>
+          <td th:text="${a.benevole.typeBenevole ? 'Permanent' : 'Temporaire'}"></td>
+          <td th:text="${a.poste.nom}"></td>
+          <td th:text="${a.poste.nombreDePlaces}"></td>
+          <td th:text="${a.horaire}"></td>
+          <td th:text="${a.horaire1}"></td>
+          <td class="actions">
+            <form th:action="@{/affectation/delete}" method="post">
+              <input type="hidden" name="id" th:value="${a.id}" />
+              <button class="btn-delete" type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+
+  <script>
+    $(document).ready(function () {
+      $('#selectBenevole').select2({
+        placeholder: "-- Choisir un bénévole --",
+        allowClear: true,
+        width: 'resolve'
+      });
+      $('#selectPoste').select2({
+        placeholder: "-- Choisir un poste --",
+        allowClear: true,
+        width: 'resolve'
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <title>Liste des Affectations</title>
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <section class="container my-4">
+    <h2>Affectations des bénévoles</h2>
+    <div class="mb-3 text-end">
+      <a href="/affectation/form" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Ajouter une affectation
+      </a>
+    </div>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Poste</th>
+          <th>Type</th>
+          <th>Horaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="a : ${list}">
+          <td th:text="${a.mat}"></td>
+          <td th:text="${a.nom}"></td>
+          <td th:text="${a.prenom}"></td>
+          <td th:text="${a.poste}"></td>
+          <td th:text="${a.type ? 'Interne' : 'Externe'}"></td>
+          <td th:text="${a.horaire}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

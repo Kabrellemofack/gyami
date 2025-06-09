@@ -19,7 +19,18 @@
   <th:block th:if="${extraCss != null}">
     <link rel="stylesheet" th:href="@{${extraCss}}" />
   </th:block>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem;
+    }
+  </style>
 </head> <!-- Fin Fragment Head -->
+
 
 
 <body>
@@ -70,6 +81,41 @@
               <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
             </li>
 
+
+
+            </li>
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/benevole/list}" class="nav-link text-light">Benevoles</a>
+            </li>
+
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
+            </li>
+            <!-- Item d'affcetation -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/affectation/list}" class="nav-link text-light">Affectation</a>
+            </li>
+
+            <li class="nav-item " sec:authorize="hasRole('ADMIN')">
+              <a href="#" class="nav-link text-light" data-bs-toggle="dropdown">Partcipants</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a th:href="@{/Participant/form}" class="nav-link  text-light">Inscription </a>
+                </li>
+
+                <li>
+                  <a th:href="@{/Participant/list}" class="nav-link text-light ">Listes</a>
+                </li>
+
+
+              </ul>
+            </li>
+            <!-- Item de menu simple -->
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/galerie/list}" class="nav-link text-light">Galerie</a>
+            </li>
 
             <!-- Liste déroulante A Propos -->
             <li class="nav-item dropdown ">
@@ -135,42 +181,100 @@
               </p>
             </div>
 
+            <section class="container-fluid my-5" th:fragment="section">
+              <div class="container">
+                <div class="row g-4">
+
+                  <!-- Colonne gauche avec les cartes -->
+                  <div class="col-md-4 d-flex flex-column gap-4">
+
+                    <!-- Carte 1 -->
+                    <div class="card glass-green shadow">
+                      <div class="card-body">
+                        <h5 class="card-title text-light fw-bold"> SAINT-VICTURNIEN</h5>
+                        <p class="card-text text-white">
+                          La Ville de Limoges vous souhaite la bienvenue à la compétition <strong>Bol d'Air
+                            2025</strong> !
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="card glass-green shadow">
+                      <div class="card-body">
+                        <h5 class="card-title text-light fw-bold"> Actualités</h5>
+                        <p class="card-text text-white">
+                          <em>Pour les actualités, suivez le </em>
+
+                          <a th:href="@{/qui-sommes-nous}" class="link-light fw-semibold text-decoration-underline">
+                            lien
+                          </a>.
+                        </p>
+
+                      </div>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="card glass-green shadow">
+                      <div class="card-body">
+                        <h5 class="card-title text-light fw-bold"> SAINT-VICTURNIEN</h5>
+                        <p class="card-text text-white">
+                          La localité de Limoges vous accueille pour la compétition qui se tiendra du <strong>1er au 5
+                            juin</strong>.
+                        </p>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Colonne image stylisée -->
+                  <div class="col-md-8 d-flex align-items-center justify-content-center">
+                    <div class="image-container glass-box p-4 rounded-4 shadow-lg">
+                      <img th:src="@{/img/logo.jpg}" alt="Logo Bol d'Air" class="styled-logo">
+                    </div>
+                  </div>
+
+
+                </div>
+                <div class="card text-start  shadow mt-1 bg-secondary sdk">
+                  <div class="card-body">
+                    <h4 class="card-title">
+                      <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
+                    </h4>
+                    <p class="card-text">
+                    <p class="text-light"><em>pour les actualites suivez le </em> <a href="#"> lien </a> </p>
+                    </p>
+                  </div>
+
+                </div>
+                <div class="card text-start  shadow mt-1 bg-secondary sdk">
+                  <div class="card-body">
+                    <h4 class="card-title">
+                      <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
+                    </h4>
+                    <p class="card-text">La localite de Limoges vous souhaites la bien venu dans sa competition quiss
+                      etiendra
+                      du au ..</p>
+                  </div>
+
+                </div>
+
+
+              </div>
+              <div class="col-md-8  shadow bg-dark">
+                <img class=" " th:src="@{/img/logo.jpg}" style="width: 500px;height: 400px;">
+              </div>
           </div>
-          <div class="card text-start  shadow mt-1 bg-secondary sdk">
-            <div class="card-body">
-              <h4 class="card-title">
-                <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
-              </h4>
-              <p class="card-text">
-              <p class="text-light"><em>pour les actualites suivez le </em> <a href="#"> lien </a> </p>
-              </p>
-            </div>
-
-          </div>
-          <div class="card text-start  shadow mt-1 bg-secondary sdk">
-            <div class="card-body">
-              <h4 class="card-title">
-                <marquee behavior="" direction="right">**SAINT-VICTURNIEN**</marquee>
-              </h4>
-              <p class="card-text">La localite de Limoges vous souhaites la bien venu dans sa competition quiss
-                etiendra
-                du au ..</p>
-            </div>
-
-          </div>
-
-
         </div>
-        <div class="col-md-8  shadow bg-dark">
-          <img class=" " th:src="@{/img/logo.jpg}" style="width: 500px;height: 400px;">
-        </div>
-      </div>
-    </div>
   </section>
 
+  </div>
+  </div>
+  </section>
   <!--  -->
   <!-- Fragment Pied de page -->
   <!--  -->
+
   <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-5 ">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center flex-wrap text-center text-md-start">
