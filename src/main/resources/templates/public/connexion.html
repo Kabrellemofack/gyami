@@ -1,49 +1,34 @@
 <!DOCTYPE html>
-<html th:with="tabTitle='Connexion'" lang="fr">
+<html th:with="tabTitle='Connexion',extraCss='/css/style2.css'" lang="fr">
 
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../static/css/styles.css" />
 </head>
 
-<body>
-  <div class="card text-dark mb-3 shadow mx-auto mt-5" style="width: 450px; height: 500px;">
-    <div class="card-body">
-      <div class="text-center">
-        <img src="https://tse3.mm.bing.net/th/id/OIP.JttmcrrQ9_XqrY60bFEfgQHaHa?cb=iwp1&rs=1&pid=ImgDetMain" alt=""
-          style="height:100px;">
-        <p class="h5 text-success mt-2 fw-bold"><em>S'authentifier</em></p>
+<body class="page-connexion">
+  <div class="container">
+    <form class="form mt-5 auth-form" th:action="@{/login}" method="POST">
+
+      <h2>S'identifier</h2>
+
+      <div class="inputbox">
+        <input type="text" id="username" name="username" required autofocus placeholder="E-mail (ou pseudo)">
       </div>
 
-      <form class="mt-5 auth-form" th:action="@{/login}" method="POST">
-
-        <div class="form-group">
-          <label for="username" class="form-label"><em>E-mail (ou&nbsp;pesudo)</em></label>
-          <input type="text" id="username" name="username" required autofocus class="form-control">
-        </div>
-
-        <div class="form-group">
-          <label for="password" class="form-label"><em>Mot de passe </em></label>
-          <input type="password" id="password" name="password" required class="form-control">
-        </div>
-
-
-        <div class="text-center mt-5 mt-xl-5 mb-5">
-          <button type="submit" class="btn btn-connexion fw-bold" style="width: 200px;"> <em>Se connecter</em>
-          </button>
-        </div>
-
-      </form>
-      <div class="d-flex justify-content-end px-3 mt-2">
-        <a class="nav-link text-dark px-3" href="/politique-confidentialite">Politique de confidentialité</a>
-        <a class="nav-link text-dark px-3" href="/mentions-legales">Mentions légales</a>
+      <div class="inputbox">
+        <input type="password" id="password" name="password" required placeholder="Mot de passe">
       </div>
-    </div>
 
-
-  </div>
-  </div>
+      <div class="inputbox text-center mt-5 mt-xl-5 mb-5">
+        <button type="submit" class="btn btn-connexion fw-bold" style="width: 300px;">
+          <em>Se connecter</em>
+        </button>
+      </div>
+      <div class="acceuil">
+        <a href="/" class="nav-link text-light">Retour a l'acceuil</a>
+      </div>
+    </form>
   </div>
 
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>

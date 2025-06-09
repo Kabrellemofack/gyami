@@ -4,9 +4,9 @@ import boldair.dao.DaoBenevole;
 import boldair.data.Benevole;
 import boldair.util.Alert;
 import boldair.util.Paging;
+import jakarta.validation.Valid;
 
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,7 +19,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 @RequestMapping( "/benevole" )
 public class WebBenevole {
-
 	@Autowired
 	private DaoBenevole daoBenevole;
 
@@ -51,11 +50,12 @@ public class WebBenevole {
 		model.addAttribute( "item", benevole );
 		return "benevole/form";
 	}
-	// -------- Sauvegarde ou mise à jour
 
+	// -------- Sauvegarde ou mise à jour
 	// -------- Sauvegarde
 	@PostMapping( "/form" )
-	public String save( @ModelAttribute( "item" ) Benevole benevole, BindingResult result, RedirectAttributes ra ) {
+	public String save( @Valid @ModelAttribute( "item" ) Benevole benevole, BindingResult result,
+			RedirectAttributes ra ) {
 		if ( result.hasErrors() ) {
 			return "benevole/form";
 		}
@@ -64,13 +64,11 @@ public class WebBenevole {
 			benevole.setMatricule( null );
 		}
 		daoBenevole.save( benevole );
-
 		// Recharger le bénévole complet avec matricule
 		Optional<Benevole> saved = daoBenevole.findById( benevole.getId() );
 		if ( saved.isPresent() ) {
 			benevole = saved.get();
 		}
-
 		ra.addFlashAttribute( "alert", new Alert( Alert.Color.SUCCESS,
 				"Bénévole enregistré avec succès. Matricule : " + benevole.getMatricule() ) );
 		return "redirect:/benevole/list";
@@ -80,7 +78,7 @@ public class WebBenevole {
 	 * @PostMapping("/form") public String save(@ModelAttribute("item") Benevole
 	 * benevole, BindingResult result, RedirectAttributes ra) { if
 	 * (result.hasErrors()) { return "benevole/form"; } daoBenevole.save(benevole);
-	 * 
+	 *
 	 * ra.addFlashAttribute("alert", new Alert(Alert.Color.SUCCESS,
 	 * "Bénévole enregistré avec succès")); return "redirect:/benevole/list"; }
 	 */
@@ -93,9 +91,9 @@ public class WebBenevole {
 	}
 
 	// -------- Méthodes auxiliaires
+	@PostMapping( "/benevole" )
 	private Page<Benevole> getPage( Paging paging ) {
 		var pageable = PageRequest.of( paging.getPageNum() - 1, paging.getPageSize() );
-
 		if ( paging.getSearch() == null || paging.getSearch().isBlank() ) {
 			return daoBenevole.findAll( pageable );
 		} else {
@@ -104,6 +102,7 @@ public class WebBenevole {
 		}
 	}
 
+	@PostMapping( "/list/content" )
 	private String getListContent( Paging paging, Model model ) {
 		Page<Benevole> page = getPage( paging );
 		model.addAttribute( "list", page.getContent() );

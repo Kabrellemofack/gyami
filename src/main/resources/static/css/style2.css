@@ -1,0 +1,105 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'poppins', sans-serif;
+
+
+}
+
+.page-connexion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #072233;
+}
+
+.container {
+  position: relative;
+  width: 900px;
+  height: 590px;
+  background: #072233;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -50px;
+  width: 400px;
+  height: 420px;
+  background: linear-gradient(0deg, transparent, #804022, #e1ae14);
+  transform-origin: bottom right;
+  animation: animate 5s linear infinite;
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -50px;
+  width: 400px;
+  height: 420px;
+  background: linear-gradient(0deg, transparent, hwb(253 4% 33%), #3d0248);
+  transform-origin: bottom right;
+  animation: animate 3s linear infinite;
+  animation-delay: 3s;
+}
+
+@keyframes animate {
+  100% {
+    transform: rotate(360deg);
+  }
+
+}
+
+.form {
+  position: absolute;
+  inset: 3px;
+  border-radius: 8px;
+  background: #24232a;
+  z-index: 10;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+
+
+}
+
+.form h2 {
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: #03fe78;
+
+}
+
+.inputbox {
+  position: relative;
+  width: 300px;
+  margin-top: 35px;
+
+}
+
+.inputbox input {
+  width: 300px;
+  padding: 20px 10px 10px;
+  background: transparent;
+  border-color: #03fe78;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-size: 1em;
+  outline: none;
+  color: #03fe78;
+
+}
+
+input[type="submit"] {
+  border: 1px solid #fff;
+  background: #03fe78;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 20px;
+}

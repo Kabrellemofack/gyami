@@ -7,7 +7,8 @@ import org.springframework.lang.NonNull;
 import java.util.List;
 
 public interface DaoGalerie extends CrudRepository<Galerie, Long> {
-    @NonNull
+	@NonNull
 	List<Galerie> findAll();
-    List<Galerie> findByNomSection(String section);
+
+	List<Galerie> findByNomSection( String section );
 }

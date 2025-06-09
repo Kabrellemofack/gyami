@@ -19,81 +19,81 @@ import java.nio.file.Paths;
 import java.util.List;
 
 @Controller
-@RequestMapping("/galerie")
+@RequestMapping( "/galerie" )
 public class WebGalerie {
 
-    @Autowired
-    private DaoGalerie daoGalerie;
+	@Autowired
+	private DaoGalerie daoGalerie;
 
-    @ModelAttribute
-    public Paging getPaging(@ModelAttribute("pagingGalerie") Paging paging) {
-        return paging;
-    }
+	@ModelAttribute
+	public Paging getPaging( @ModelAttribute( "pagingGalerie" ) Paging paging ) {
+		return paging;
+	}
 
-    // ------- Liste des galeries
-    @GetMapping("/list")
-    public String list(Paging paging, Model model) {
-        List<Galerie> list = (paging.getSearch() != null && !paging.getSearch().isEmpty())
-                ? daoGalerie.findByNomSection(paging.getSearch())
-                : daoGalerie.findAll();
+	// ------- Liste des galeries
+	@GetMapping( "/list" )
+	public String list( Paging paging, Model model ) {
+		List<Galerie> list = ( paging.getSearch() != null && !paging.getSearch().isEmpty() )
+				? daoGalerie.findByNomSection( paging.getSearch() )
+				: daoGalerie.findAll();
 
-        model.addAttribute("list", list);
-        return "galerie/list";
-    }
+		model.addAttribute( "list", list );
+		return "galerie/list";
+	}
 
-    // ------- Formulaire création / modification
-    @GetMapping("/form")
-    public String form(@RequestParam(required = false) Long id, Model model) {
-        Galerie item = (id != null) ? daoGalerie.findById(id).orElse(new Galerie()) : new Galerie();
-        model.addAttribute("item", item);
-        return "galerie/form";
-    }
+	// ------- Formulaire création / modification
+	@GetMapping( "/form" )
+	public String form( @RequestParam( required = false ) Long id, Model model ) {
+		Galerie item = ( id != null ) ? daoGalerie.findById( id ).orElse( new Galerie() ) : new Galerie();
+		model.addAttribute( "item", item );
+		return "galerie/form";
+	}
 
-    // ------- Sauvegarde de l'image
-    @PostMapping("/form")
-    public String save(@ModelAttribute("item") Galerie item,
-                       @RequestParam("file") MultipartFile file,
-                       BindingResult result,
-                       RedirectAttributes ra) throws IOException {
-        if (result.hasErrors()) {
-            return "galerie/form";
-        }
+	// ------- Sauvegarde de l'image
+	@PostMapping( "/form" )
+	public String save( @ModelAttribute( "item" ) Galerie item,
+			@RequestParam( "file" ) MultipartFile file,
+			BindingResult result,
+			RedirectAttributes ra ) throws IOException {
+		if ( result.hasErrors() ) {
+			return "galerie/form";
+		}
 
-        // Téléversement du fichier image
-        if (!file.isEmpty()) {
-            String fileName = System.currentTimeMillis() + "_" + file.getOriginalFilename();
-            Path uploadDir = Paths.get("C:\\projet\\boldair\\src\\main\\resources\\static\\images");
+		// Téléversement du fichier image
+		if ( !file.isEmpty() ) {
+			String	fileName	= System.currentTimeMillis() + "_" + file.getOriginalFilename();
+			Path	uploadDir	= Paths.get( "C:\\projet\\boldair\\src\\main\\resources\\static\\images" );
 
-            if (!Files.exists(uploadDir)) {
-                Files.createDirectories(uploadDir);
-            }
+			if ( !Files.exists( uploadDir ) ) {
+				Files.createDirectories( uploadDir );
+			}
 
-            Path filePath = uploadDir.resolve(fileName);
-            file.transferTo(filePath.toFile());
+			Path filePath = uploadDir.resolve( fileName );
+			file.transferTo( filePath.toFile() );
 
-            item.setCheminImage("/images/" + fileName); // utilisé dans le HTML
-        }
+			item.setCheminImage( "/images/" + fileName ); // utilisé dans le HTML
+		}
 
-        daoGalerie.save(item);
-        ra.addFlashAttribute("alert", new Alert(Alert.Color.SUCCESS, "Image enregistrée avec succès."));
-        return "redirect:/galerie/list";
-    }
+		daoGalerie.save( item );
+		ra.addFlashAttribute( "alert", new Alert( Alert.Color.SUCCESS, "Image enregistrée avec succès." ) );
+		return "redirect:/galerie/list";
+	}
 
-    // ------- Suppression d'une image
-    @PostMapping("/delete")
-    public String delete(@RequestParam Long id, Paging paging, Model model) {
-        daoGalerie.deleteById(id);
-        model.addAttribute("alert", new Alert(Alert.Color.SUCCESS, "Suppression effectuée avec succès"));
-        return getListContent(paging, model);
-    }
+	// ------- Suppression d'une image
+	@PostMapping( "/delete" )
+	public String delete( @RequestParam Long id, Paging paging, Model model ) {
+		daoGalerie.deleteById( id );
+		model.addAttribute( "alert", new Alert( Alert.Color.SUCCESS, "Suppression effectuée avec succès" ) );
+		return getListContent( paging, model );
+	}
 
-    // ------- Chargement dynamique de la liste
-    private String getListContent(Paging paging, Model model) {
-        List<Galerie> list = (paging.getSearch() != null && !paging.getSearch().isEmpty())
-                ? daoGalerie.findByNomSection(paging.getSearch())
-                : daoGalerie.findAll();
+	// ------- Chargement dynamique de la liste
+	private String getListContent( Paging paging, Model model ) {
+		List<Galerie> list = ( paging.getSearch() != null && !paging.getSearch().isEmpty() )
+				? daoGalerie.findByNomSection( paging.getSearch() )
+				: daoGalerie.findAll();
 
-        model.addAttribute("list", list);
-        return "galerie/list :: #dynamic_view";
-    }
+		model.addAttribute( "list", list );
+		return "galerie/list :: #dynamic_view";
+	}
 }

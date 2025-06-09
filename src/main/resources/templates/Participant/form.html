@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr" th:with="tabTitle='Inscription des Participants'">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    color: #0f172a;
+  }
+
+  .glass-form {
+    background: rgba(250, 250, 252, 0.94);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: #12766b;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  .btn-glass {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: #12766b;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn-glass:hover {
+    background-color: #12766b;
+    color: white;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: rgba(30, 58, 138, 0.2);
+    color: white;
+    border: 1px solid #12766b;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    outline: none;
+    border-color: #0D6C61;
+    box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25);
+    background-color: rgba(30, 58, 138, 0.3);
+    color: white;
+  }
+
+  h4,
+  h5 {
+    color: #0f172a;
+  }
+</style>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+  <div class="theme-toggle" onclick="document.body.classList.toggle('dark-mode')">
+    <i class="fas fa-adjust"></i>
+  </div>
+
+  <section class="container min-vh-100 d-flex justify-content-center align-items-center mt-5">
+    <div class="col-lg-10 animate__animated animate__fadeIn">
+      <div class="glass-form">
+        <h4 class="text-center mb-4"><i class="fas fa-user-plus"></i> Inscription des Participants</h4>
+        <form id="teamRegistrationForm" th:action="@{/Participant/form}" th:object="${item}" method="post"
+          enctype="multipart/form-data">
+          <!-- <input type="hidden" th:field="*{teamMatricule}" /> -->
+
+          <!-- Catégorie -->
+          <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+              <label for="categorie" class="form-label">Catégorie de l'équipe</label>
+              <select class="form-select" id="categorie" th:field="*{participant1.categorie}" required>
+                <option value="">-- Choisissez --</option>
+                <option value="GrandBol">Grand-Bol</option>
+                <option value="BOL-DAIR">Bol-dair</option>
+                <option value="MINIBOL">Mini-Bol</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <!-- Participant 1 -->
+            <div class="col-md-6 mb-3">
+              <h5 class="text-center mb-3">Capitain(e)</h5>
+              <div class="mb-3">
+                <label class="form-label">Nom</label>
+                <input type="text" class="form-control" th:field="*{participant1.nom}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Prénom</label>
+                <input type="text" class="form-control" th:field="*{participant1.prenom}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Date de naissance</label>
+                <input type="date" class="form-control" th:field="*{participant1.dateNaissance}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-control" th:field="*{participant1.telephone}" maxlength="9" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-control" th:field="*{participant1.adresse}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" th:field="*{participant1.email}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Pièces jointes</label>
+                <input type="file" class="form-control" th:field="*{participant1.pieceJointes}" multiple required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Numéro de puce</label>
+                <input type="number" class="form-control" th:field="*{participant1.numeroDepuce}" required />
+              </div>
+            </div>
+
+            <!-- Participant 2 -->
+            <div class="col-md-6 mb-3">
+              <h5 class="text-center mb-3">Coéquipier(e)</h5>
+              <div class="mb-3">
+                <label class="form-label">Nom</label>
+                <input type="text" class="form-control" th:field="*{participant2.nom}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Prénom</label>
+                <input type="text" class="form-control" th:field="*{participant2.prenom}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Date de naissance</label>
+                <input type="date" class="form-control" th:field="*{participant2.dateNaissance}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-control" th:field="*{participant2.telephone}" maxlength="9" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-control" th:field="*{participant2.adresse}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" th:field="*{participant2.email}" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Pièces jointes</label>
+                <input type="file" class="form-control" th:field="*{participant2.pieceJointes}" multiple required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Numéro de puce</label>
+                <input type="number" class="form-control" th:field="*{participant2.numeroDepuce}" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-glass">Inscrire l'Équipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const matField = document.querySelector('[th\:field="*{teamMatricule}"]');
+      if (matField) matField.value = "EQ-" + Date.now();
+    });
+  </script> -->
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}" />
+</body>
+
+</html>
