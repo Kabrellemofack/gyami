@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @import url(../lib/bootstrap/bootstrap.min.css);
 @import url(../lib/bootstrap/bootstrap-icons.min.css);
 @import url(../lib/fontawesome/css/all.min.css);
@@ -117,4 +118,111 @@ select.form-select:focus {
   border-color: #0D6C61;
   box-shadow: 0 0 0 0.25rem rgba(30, 58, 138, 0.25);
   background-color: rgba(30, 58, 138, 0.3);
+=======
+/* Style du corps de la page pour le centrage global */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f7f7f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: #333;
+}
+
+/* Conteneur principal du formulaire */
+.signup-container {
+  width: 100%;
+  max-width: 400px;
+  /* Limite la largeur sur les grands écrans */
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Style du logo */
+.signup-container img {
+  height: 30px;
+  margin-bottom: 30px;
+}
+
+/* Style du titre principal */
+.main-heading {
+  font-size: 1.8em;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Conteneur du formulaire */
+form {
+  width: 100%;
+  text-align: left;
+}
+
+/* Style des groupes de champs */
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* Style des champs input */
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  /* Essentiel pour la réactivité */
+  font-size: 1em;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Champs Prénom et Nom sur une seule ligne sur desktop */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row>.form-group {
+  flex-grow: 1;
+}
+
+/* Style du texte de confidentialité */
+.privacy-text {
+  font-size: 0.75em;
+  line-height: 1.5;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.privacy-text a {
+  color: #333;
+  text-decoration: underline;
+}
+
+/* Style du bouton "Rejoindre" */
+.join-button {
+  width: 100%;
+  padding: 15px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.join-button:hover {
+  background-color: #333;
+>>>>>>> d298867 (premier commit)
 }

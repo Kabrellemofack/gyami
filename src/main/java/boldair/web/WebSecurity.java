@@ -26,20 +26,17 @@ public class WebSecurity {
 
 	// -------
 	// login()
-
 	@GetMapping( "/login" )
-	public String login( RedirectAttributes ra ) {
-		ra.addFlashAttribute( "alert", new Alert( DANGER, "Vous n'êtes pas connecté·e" ) );
-		return "redirect:/connexion";
+	public String login() {
+		return "public/connexion"; // Retourne la vue de connexion
 	}
-
 	// -------
 	// loginError()
 
 	@GetMapping( path = "/login", params = "error" )
 	public String loginError( RedirectAttributes ra ) {
 		ra.addFlashAttribute( "alert", new Alert( DANGER, "Identifiant ou mot de passe erroné" ) );
-		return "redirect:/connexion";
+		return "redirect:/login";
 	}
 
 	// -------

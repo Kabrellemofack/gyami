@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html th:with="tabTitle='Inscription',extraCss='/css/style4.css'" lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <div class="signup-container">
+    <a href="/"><img th:src="@{/img/gyamilogo.png}" alt="Gyami Logo"></a>
+
+    <h1 class="main-heading">Deviens membre de Gyami.</h1>
+
+    <form th:action="@{/utilisateur/inscription}" th:object="${utilisateur}" method="post">
+
+      <div class="form-group">
+        <input type="email" placeholder="Adresse e-mail" th:field="*{email}" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" placeholder="Prénom" th:field="*{prenom}" required>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Nom" th:field="*{nom}" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <input type="password" placeholder="Mot de passe" th:field="*{motdepasse}" required>
+      </div>
+
+      <div class="form-group">
+        <input type="date" placeholder="Date de naissance" th:field="*{dateNaissance}" required>
+      </div>
+
+      <p class="privacy-text">
+        En créant ton compte, tu acceptes les <a th:href="@{/mentions-legales}"><u>Conditions d'utilisation</u></a> de
+        Gyami
+        et confirmes
+        avoir lu la <a th:href="@{/politique-confidentialite}"><u>Politique de confidentialité</u></a>.
+      </p>
+
+      <button type="submit" class="join-button">Rejoindre</button>
+      <div class="mt-2">
+        <button class="join-button"><a href="/" class="nav-link mt-1">Retour a L'acceuil</a></button>
+      </div>
+
+    </form>
+  </div>
+
+</body>
+
+</html>

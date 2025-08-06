@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html th:with="tabTitle='Connexion'" lang="fr">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'poppins', sans-serif;
+
+
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #072233;
+    }
+
+    .container {
+      position: relative;
+      width: 380px;
+      height: 420px;
+      background: #1c1c1c;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 380px;
+      height: 420px;
+      background: linear-gradient(0deg, transparent, #03fe78, #03fe78);
+      transform-origin: bottom right;
+      animation: animate 7s linear infinite;
+    }
+
+    .container::after {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 380px;
+      height: 420px;
+      background: linear-gradient(0deg, transparent, #d803fe, #d803fe);
+      transform-origin: bottom right;
+      animation: animate 7s linear infinite;
+      animation-delay: 3s;
+    }
+
+    @keyframes animate {
+      100% {
+        transform: rotate(360deg);
+      }
+
+    }
+
+    .form {
+      position: absolute;
+      inset: 3px;
+      border-radius: 8px;
+      background: #24232a;
+      z-index: 10;
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+
+
+    }
+
+    .form h2 {
+      text-align: center;
+      letter-spacing: 0.1em;
+      color: #03fe78;
+
+    }
+
+    .inputbox {
+      position: relative;
+      width: 300px;
+      margin-top: 35px;
+
+    }
+
+    .inputbox input {
+      width: 300px;
+      padding: 20px 10px 10px;
+      background: transparent;
+      border-color: #03fe78;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-size: 1em;
+      outline: none;
+      color: #03fe78;
+
+    }
+
+    input[type="submit"] {
+      border: 1px solid #fff;
+      background: #03fe78;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <header th:replace="~{_fragments/layout :: header}"></header>
+
+  <div class="container">
+    <form class="form mt-5 auth-form" th:action="@{/login}" method="POST">
+      <h2>S'identifier...</h2>
+
+      <div class="inputbox form-group">
+        <input type="text" id="username" name="username" required autofocus class="form-control"
+          placeholder="E-mail (ou pseudo)">
+      </div>
+
+      <div class="inputbox">
+        <input type="password" id="password" name="password" required class="form-control" placeholder="Mot de passe">
+      </div>
+
+      <div class="inputbox text-center mt-5 mt-xl-5 mb-5">
+        <button type="submit" class="btn btn-connexion fw-bold" style="width: 300px;">
+          <em>Se connecter</em>
+        </button>
+      </div>
+    </form>
+  </div>
+
+
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+
+  <!-- Scripts définis dans le layout -->
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

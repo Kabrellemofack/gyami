@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html th:with="tabTitle='Connexion',extraCss='/css/style4.css'" lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{_fragments/layout :: head(${tabTitle})}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../static/css/styles.css" />
+</head>
+
+<body>
+  <div class="signup-container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo">
+  </div>
+
+  <h1 class="main-heading">Deviens membre de Gyami.</h1>
+
+  <form th:action="@{/utilisateur/form}" th:object="${utilisateur}" method="post">
+
+    <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+      <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+    </div>
+
+    <div class="form-group">
+      <input type="email" th:field="*{email}" placeholder="Adresse e-mail" required>
+      <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erreur email</div>
+    </div>
+
+    <div class="form-group">
+      <input type="password" th:field="*{motdepasse}" placeholder="Mot de passe" required>
+      <div class="error-message" th:if="${#fields.hasErrors('motdepasse')}" th:errors="*{motdepasse}">Erreur mot de
+        passe</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <input type="text" th:field="*{prenom}" placeholder="Prénom" required>
+        <div class="error-message" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}">Erreur prénom</div>
+      </div>
+      <div class="form-group">
+        <input type="text" th:field="*{nom}" placeholder="Nom de famille" required>
+        <div class="error-message" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}">Erreur nom</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <input type="date" th:field="*{dateNaissance}" placeholder="Date de naissance" required>
+      <div class="error-message" th:if="${#fields.hasErrors('dateNaissance')}" th:errors="*{dateNaissance}">Erreur date
+        de naissance</div>
+    </div>
+
+    <div class="form-group">
+      <select required th:field="*{pays}">
+        <option value="" disabled selected>Pays/Région</option>
+        <option value="france">France</option>
+        <option value="canada">Canada</option>
+        <option value="belgique">Belgique</option>
+        <option value="suisse">Suisse</option>
+      </select>
+      <div class="error-message" th:if="${#fields.hasErrors('pays')}" th:errors="*{pays}">Erreur pays</div>
+    </div>
+
+    <div class="form-group">
+      <select th:field="*{sexe}">
+        <option value="" disabled selected>Sexe (facultatif)</option>
+        <option value="homme">Homme</option>
+        <option value="femme">Femme</option>
+        <option value="autre">Autre</option>
+      </select>
+      <div class="error-message" th:if="${#fields.hasErrors('sexe')}" th:errors="*{sexe}">Erreur sexe</div>
+    </div>
+
+    <p class="privacy-text">
+      En créant ton compte, tu acceptes les <a href="/mentions-legales"><u>Conditions d'utilisation</u></a> de Gyami
+      et confirmes avoir lu la <a href="/politiques-de-confidentialite"><u>Politique de confidentialité</u></a>.
+    </p>
+
+    <button type="submit" class="join-button">Rejoindre</button>
+  </form>
+
+  <div th:replace="~{_fragments/component :: alert}"></div>
+
+  <footer th:replace="~{_fragments/layout :: footer}"></footer>
+
+  <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
+</body>
+
+</html>

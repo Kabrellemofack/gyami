@@ -68,6 +68,11 @@ public class WebCompte {
 
 	}
 
+	@GetMapping( "/register" )
+	public String register( Model model ) {
+		model.addAttribute( "item", new Compte() ); // Crée un nouvel objet Compte pour le formulaire
+		return "enregistrer/register"; // Retourne la vue HTML pour le formulaire d'inscription
+	}
 	// -------
 	// list() - GET
 

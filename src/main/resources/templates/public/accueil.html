@@ -1,35 +1,129 @@
 <!doctype html>
-<!doctype html>
-<html th:with="tabTitle='Accueil'" lang="fr">
+<html th:with="tabTitle='Accueil'" lang="fr" xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:replace="~{_fragments/layout :: head(${tabTitle})}">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../../static/css/styles.css" />
+  <link rel="stylesheet" href="../../static/lib/fontawesome/css/all.css" />
 </head>
 
+
 <body>
+  <div class="top-bar d-none d-md-block">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-end align-items-center">
 
-  <!-- -->
-  <!-- En-tête de page - barre de navigation -->
-  <!-- -->
-  <header th:replace="~{_fragments/layout :: header }"></header>
+        <nav>
+          <ul class="nav">
+            <li class="nav-item">
+              <a href="#" class="nav-link">Aide</a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Rejoins-nous</a>
+            </li>
+            <li class="nav-item">
+              <a th:href="@{/inscription}" class="nav-link">S'inscrire</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <header th:replace="~{_fragments/layout :: header}"> </header>
 
-  <!-- -->
-  <!-- Contenu de la page -->
-  <!-- -->
-  <section class="container-fluid my-3 " th:replace="~{_fragments/layout :: section}">
 
-    <!-- Fin Colonne 2 -->
+  <section id="accueil" class="container-fluid p-0">
+    <div class="video-container">
+      <video id="myVideo" autoplay muted loop playsinline class="background-video">
+        <source src="/img/gyami1.mp4" type="video/mp4">
+      </video>
 
-  </section> <!-- Fin Contenu de la page -->
 
-  <!-- -->
-  <!-- Pied de page -->
-  <!-- -->
-  <footer th:replace="~{_fragments/layout :: footer}"> </footer>
+      <div class="video-text mt-3">
+        <h1><em>GYAMI, des sacs qui durent… et durent encore</em>
+        </h1>
 
-  <!-- Scripts définis dans le layout -->
+      </div>
+    </div>
+  </section>
+  <section th:replace="~{_fragments/layout:: sec1}"></section>
+
+  <ul class="navbar-nav ms-auto">
+    <li class="nav-item dropdown text-md-end" style="min-width: 8rem;">
+      <a class="nav-link dropdown-toggle bg-success" href="#" role="button" data-bs-toggle="dropdown">
+        <i class="bi-person-circle">&nbsp;</i>
+        <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+      </a>
+      <ul class="dropdown-menu text-light">
+        <li sec:authorize="!isAuthenticated()">
+          <a th:href="@{/utilisateur/connexion}" class="dropdown-item">Se connecter</a>
+        </li>
+        <li sec:authorize="isAuthenticated()">
+          <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+
+  <section th:replace="~{_fragments/layout:: sec2}"></section>
+  <section th:replace="~{_fragments/layout:: sec4}"></section>
+
+  <section class="gyami-section">
+    <div class="gyami-content">
+      <h1>GYAMI QUALITY,<br>L'ÉLÉGANCE CAMEROUNAISE FAITE MAIN</h1>
+      <h2>FABRIQUÉ AVEC FIERTÉ AU CAMEROUN</h2>
+      <p>Gyami Quality est une entreprise camerounaise qui valorise le savoir-faire local à travers la fabrication de
+        sacs
+        faits main, 100 % made in Cameroon. Chaque création est le reflet de l’élégance africaine, de la culture
+        camerounaise et de la passion pour l’artisanat authentique.</p>
+
+      <p>Chez Gyami, le sac est plus qu’un accessoire : c’est une identité, une histoire, un symbole de qualité et de
+        confiance. Nous croyons au pouvoir des mains locales pour créer des produits durables, beaux et uniques.</p>
+
+      <p>Que tu sois étudiant, professionnel ou passionné de mode, nos sacs s’adaptent à ton style et t’accompagnent
+        avec
+        élégance partout où tu vas.</p>
+
+      <p>Avec Gyami Quality, choisis la mode responsable et soutiens la créativité camerounaise. Ensemble, faisons
+        briller
+        le made in Cameroon à travers le monde.</p>
+
+      <div class="gyami-logo">
+        <img th:src="@{/img/logo2.png}" alt="logo gyami" width="70">
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-container">
+    <div class="footer-links">
+      <a href="#">Paramètres des cookies</a>
+      <a href="#">Gérer les Données</a>
+      <a href="#">Mention legales</a>
+      <a href="#">Politique de protection des données personnelles</a>
+      <a href="#">Qui sommes-nous ?</a>
+    </div>
+
+    <div class="footer-social">
+      <h4>Suivez-nous</h4>
+      <div class="icon-row">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+      </div>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contactez-nous</h4>
+      <div class="icon-row">
+        <a href="mailto:contact@gyami.com"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+            alt="Gmail"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+      </div>
+    </div>
+  </div>
+
   <th:block th:replace="~{_fragments/layout :: bottom-scripts}"></th:block>
 
 </body>
