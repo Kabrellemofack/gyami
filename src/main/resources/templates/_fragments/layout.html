@@ -16,20 +16,6 @@
   <th:block th:if="${extraCss != null}">
     <link rel="stylesheet" th:href="@{${extraCss}}" />
   </th:block>
-<<<<<<< HEAD
-  <style>
-    .glass-card {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 1rem;
-    }
-  </style>
-</head> <!-- Fin Fragment Head -->
-=======
->>>>>>> d298867 (premier commit)
 
 </head>
 
@@ -54,61 +40,17 @@
             <li class="nav-item">
               <a class="nav-link" href="#Loisir">Loisir</a>
             </li>
-<<<<<<< HEAD
 
 
 
-            </li>
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/benevole/list}" class="nav-link text-light">Benevoles</a>
-            </li>
 
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
-            </li>
-            <!-- Item d'affcetation -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/affectation/list}" class="nav-link text-light">Affectation</a>
-            </li>
+          </ul>
+          </li>
+          <!-- Item de menu simple -->
+          <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/galerie/list}" class="nav-link text-light">Galerie</a>
+          </li>
 
-            <li class="nav-item " sec:authorize="hasRole('ADMIN')">
-              <a href="#" class="nav-link text-light" data-bs-toggle="dropdown">Partcipants</a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a th:href="@{/Participant/form}" class="nav-link  text-light">Inscription </a>
-                </li>
-
-                <li>
-                  <a th:href="@{/Participant/list}" class="nav-link text-light ">Listes</a>
-                </li>
-
-
-              </ul>
-            </li>
-            <!-- Item de menu simple -->
-            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-              <a th:href="@{/galerie/list}" class="nav-link text-light">Galerie</a>
-            </li>
-
-            <!-- Liste déroulante A Propos -->
-            <li class="nav-item dropdown ">
-              <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">A propos</a>
-              <ul class="dropdown-menu">
-                <li>
-                  <a th:href="@{/}" class="dropdown-item">Accueil</a>
-                </li>
-
-                <li>
-                  <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
-                </li>
-                <li>
-                  <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
-                </li>
-
-              </ul>
-            </li> <!-- Fin Liste déroulante A Propos -->
 
           </ul> <!-- Fin Partie gauche de la section escamotable -->
 
@@ -119,28 +61,8 @@
 
 
 
-            <!-- Liste déroulante Utilisateur -->
-            <li class="nav-item dropdown text-md-end" style="min-width: 8rem;">
-              <a class="nav-link dropdown-toggle bg-success" href="#" role="button" data-bs-toggle="dropdown">
-                <i class="bi-person-circle">&nbsp;</i>
-                <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
-              </a>
-              <ul class="dropdown-menu  text-light">
-                <li sec:authorize="isAnonymous()">
-                  <a th:href="@{/connexion}" class="dropdown-item ">Se connecter</a>
-                </li>
-                <li sec:authorize="isAuthenticated()">
-                  <a th:href="@{/logout?continue}" class="dropdown-item ">Déconnexion</a>
-                </li>
-
-              </ul>
-            </li> <!-- Fin Liste déroulante Utilisateur -->
-          </ul> <!-- Fin Partie droite de la section escamotable -->
-
-        </div> <!-- Fin Section escamotable de la barre de navigation -->
-
-      </div> <!-- Fin container-fluid -->
-    </nav> <!-- Fin Barre de navigation -->
+      </div>
+      </nav> <!-- Fin Barre de navigation -->
   </header> <!-- Fin Fragment En-tête de page - Barre de naviation th:unless="${#authorization.isAuthenticated()}"-->
   <section class="container-fluid my-3 " th:fragment="section">
     <div class="container">
@@ -251,35 +173,35 @@
   <!--  -->
 
   <footer th:fragment="footer2" class="bg-secondary text-white py-3 mt-5 ">
-=======
-            <li class="nav-item">
-              <a class="nav-link" href="#Accessoirise">Accesoirise</a>
-            </li>
-          </ul>
-        </nav>
-        <div class="d-flex align-items-center">
-          <form class="search-form me-3 d-none d-md-block">
-            <input type="search" class="form-control" placeholder="Rechercher" aria-label="Search">
-            <i class="bi bi-search"></i>
-          </form>
-          <nav class="icon-nav">
-            <ul class="nav">
-              <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-heart fs-5"></i></a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-bag fs-5"></i></a>
-              </li>
-              <li class="nav-item d-lg-none">
-                <button class="btn nav-link" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                  aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                  <i class="bi bi-list fs-5"></i>
-                </button>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
+    =======
+    <li class="nav-item">
+      <a class="nav-link" href="#Accessoirise">Accesoirise</a>
+    </li>
+    </ul>
+    </nav>
+    <div class="d-flex align-items-center">
+      <form class="search-form me-3 d-none d-md-block">
+        <input type="search" class="form-control" placeholder="Rechercher" aria-label="Search">
+        <i class="bi bi-search"></i>
+      </form>
+      <nav class="icon-nav">
+        <ul class="nav">
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="bi bi-heart fs-5"></i></a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="bi bi-bag fs-5"></i></a>
+          </li>
+          <li class="nav-item d-lg-none">
+            <button class="btn nav-link" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    </div>
     </div>
     <div class="collapse navbar-collapse d-lg-none" id="navbarNav">
       <ul class="navbar-nav mx-auto">
@@ -297,473 +219,473 @@
         </li>
       </ul>
     </div>
-  </header>
+    </header>
 
 
-  <section id="Primaire" class="mt-5" th:fragment="sec1">
-    <div class="container">
+    <section id="Primaire" class="mt-5" th:fragment="sec1">
+      <div class="container">
 
-      <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS PRIMAIRES</strong> </h3>
-      <div class="border-bottom bg-secondary "></div>
-      <div class="row justify-content-center mt-3 ">
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/bell_diversity_face.png}" class="card-img-top" alt="Sac à dos Bell">
-              <div class="price text-danger fw-bold text-center">#€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Bell</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/41.jpg}" class="card-img-top" alt="Sac à dos Comfort">
-              <div class="price text-danger fw-bold text-center">#€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Comfort</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/f9.jpg}" class="card-img-top" alt="Sac à dos Emma">
-              <div class="price text-danger fw-bold text-center">#€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Emma</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/modesty_green_face_closed.png}" class="card-img-top" alt="Sac à dos Modesty">
-              <div class="price text-danger fw-bold text-center">#€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Modesty</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/f10.jpg}" class="card-img-top" alt="Sac à dos Ongola">
-              <div class="price text-danger fw-bold text-center">13,75€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Ongola</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/i13.jpg}" class="card-img-top" alt="Sac à dos Emma (bis)">
-              <div class="price text-danger fw-bold text-center">9,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Emma</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/i23.jpg}" class="card-img-top" alt="Sac à dos Nathan">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Nathan</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/ongola.png}" class="card-img-top" alt="Sac à dos Ongola">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Ongola</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/mandela_green_dynamic_face.png}" class="card-img-top" alt="Sac à dos Mandela">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Mandela</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/fraternity_closed.png}" class="card-img-top" alt="Sac à dos Fraternity">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Fraternity</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/diarra_sport_face.png}" class="card-img-top" alt="Sac à dos Diarra">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Diarra</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/nveng_pink_face_1.png}" class="card-img-top" alt="Sac à dos Nveng">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Nveng</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/i34.jpg}" class="card-img-top" alt="Sac à dos Nveng">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos martin paul samba</p>
-            </div>
-          </a>
-        </div>
-
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/i32.jpg}" class="card-img-top" alt="Sac à dos Manga">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Manga</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/sankara.jpg}" class="card-img-top" alt="Sac à dos Sankara">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Sankara</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="Prescolaire" class="mt-5" th:fragment="sec2">
->>>>>>> d298867 (premier commit)
-    <div class="container">
-      <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS PRE-PRIMAIRES</strong> </h3>
-      <div class="border-bottom bg-secondary "></div>
-      <div class="row justify-content-center mt-3 ">
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/asso rouge.png}" class="card-img-top" alt="Trousse Asso">
-              <div class="price text-danger fw-bold text-center">12,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Trousse Asso</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/converge_purple_close.png}" class="card-img-top" alt="Trousse Converge">
-              <div class="price text-danger fw-bold text-center">14,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Trousse Converge</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/confident.png}" class="card-img-top" alt="Sac à dos Confident">
-              <div class="price text-danger fw-bold text-center">10,49€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Confident</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/Peaceful.png}" class="card-img-top" alt="Sac à dos Peaceful">
-              <div class="price text-danger fw-bold text-center">11,90€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Peaceful</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/hemle_fleuri_face_1.png}" class="card-img-top" alt="Sac à dos Hemle">
-              <div class="price text-danger fw-bold text-center">13,75€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Hemle</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/Smart.png}" class="card-img-top" alt="Sac à dos Smart">
-              <div class="price text-danger fw-bold text-center">#€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Smart</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/meka_green.png}" class="card-img-top" alt="Trousse Meka">
-              <div class="price text-danger fw-bold text-center">9,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Trousse Meka</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/milla.png}" class="card-img-top" alt="Sac à dos Milla">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac à dos Milla</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="Loisir" class="mt-5" th:fragment="sec4">
-    <div class="container">
-      <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS POUR LOISIR</strong> </h3>
-      <div class="border-bottom bg-secondary "></div>
-      <div class="row justify-content-center mt-3">
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/muto_green_face_3.png}" class="card-img-top" alt="Sacoche Muto">
-              <div class="price text-danger fw-bold text-center">12,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sacoche Muto</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/easy_sport_up.png}" class="card-img-top" alt="Sacoche Easy Sport">
-              <div class="price text-danger fw-bold text-center">14,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sacoche Easy Sport</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/cops_diversity_stand_face.png}" class="card-img-top" alt="Sacoche Cops">
-              <div class="price text-danger fw-bold text-center">10,49€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sacoche Cops</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/nyama_dark_blue_closed.png}" class="card-img-top" alt="Sac Nyama">
-              <div class="price text-danger fw-bold text-center">11,90€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac Nyama</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/nyango.png}" class="card-img-top" alt="Sac Nyango">
-              <div class="price text-danger fw-bold text-center">13,75€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac Nyango</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/mercy_diversity_face.png}" class="card-img-top" alt="Sac Mercy">
-              <div class="price text-danger fw-bold text-center">15,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sac Mercy</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/i42.jpg}" class="card-img-top" alt="Sacoche Kabrel">
-              <div class="price text-danger fw-bold text-center">9,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sacoche Kabrel</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/easy_purple_face_2.png}" class="card-img-top" alt="Sacoche Easy">
-              <div class="price text-danger fw-bold text-center">8,99€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Sacoche Easy</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="Accessoire" class="mt-5" th:fragment="sec-accessoire">
-    <div class="container">
-      <h3 class="mb-4">Produits Accessoires</h3>
-      <div class="row justify-content-center">
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/accessoire_example_1.png}" class="card-img-top" alt="Accessoire 1">
-              <div class="price text-danger fw-bold text-center">5,00€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Trousse à crayons</p>
-            </div>
-          </a>
-        </div>
-        <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
-          <a href="#" class="card custom-card text-decoration-none">
-            <div class="img-container">
-              <img th:src="@{/img/accessoire_example_2.png}" class="card-img-top" alt="Accessoire 2">
-              <div class="price text-danger fw-bold text-center">7,50€</div>
-            </div>
-            <div class="card-body">
-              <p class="card-text text-dark">Porte-clés Gyami</p>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <nav class="p-0 navbar navbar-expand-md custumize mt-5">
-    <div class="container-fluid">
-      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu1">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="menu1">
-        <ul class="navbar-nav">
-          <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/compte/list}" class="nav-link text-light">Comptes</a>
-          </li>
-          <li class="nav-item" sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">Partcipants</a>
-            <ul class="dropdown-menu">
-              <li>
-                <a th:href="@{/Participant/form}" class="nav-link">Inscription</a>
-              </li>
-              <li>
-                <a th:href="@{/Participant/list}" class="nav-link">Listes</a>
-              </li>
-            </ul>
-          </li>
-          <li class="nav-item dropdown">
-            <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">A propos</a>
-            <ul class="dropdown-menu">
-              <li>
-                <a th:href="@{/}" class="dropdown-item">Accueil</a>
-              </li>
-              <li>
-                <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
-              </li>
-              <li>
-                <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-        <ul class=" navbar-nav ms-auto">
-          <li class="nav-item dropdown text-md-end" style="min-width: 8rem;">
-            <a class="nav-link dropdown-toggle bg-success" href="#" role="button" data-bs-toggle="dropdown">
-              <i class="bi-person-circle">&nbsp;</i>
-              <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+        <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS PRIMAIRES</strong> </h3>
+        <div class="border-bottom bg-secondary "></div>
+        <div class="row justify-content-center mt-3 ">
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/bell_diversity_face.png}" class="card-img-top" alt="Sac à dos Bell">
+                <div class="price text-danger fw-bold text-center">#€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Bell</p>
+              </div>
             </a>
-            <ul class="dropdown-menu text-light">
-              <li sec:authorize="isAnonymous()">
-                <a th:href="@{/connexion}" class="dropdown-item">Se connecter</a>
-              </li>
-              <li sec:authorize="isAuthenticated()">
-                <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/41.jpg}" class="card-img-top" alt="Sac à dos Comfort">
+                <div class="price text-danger fw-bold text-center">#€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Comfort</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/f9.jpg}" class="card-img-top" alt="Sac à dos Emma">
+                <div class="price text-danger fw-bold text-center">#€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Emma</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/modesty_green_face_closed.png}" class="card-img-top" alt="Sac à dos Modesty">
+                <div class="price text-danger fw-bold text-center">#€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Modesty</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/f10.jpg}" class="card-img-top" alt="Sac à dos Ongola">
+                <div class="price text-danger fw-bold text-center">13,75€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Ongola</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/i13.jpg}" class="card-img-top" alt="Sac à dos Emma (bis)">
+                <div class="price text-danger fw-bold text-center">9,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Emma</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/i23.jpg}" class="card-img-top" alt="Sac à dos Nathan">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Nathan</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/ongola.png}" class="card-img-top" alt="Sac à dos Ongola">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Ongola</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/mandela_green_dynamic_face.png}" class="card-img-top" alt="Sac à dos Mandela">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Mandela</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/fraternity_closed.png}" class="card-img-top" alt="Sac à dos Fraternity">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Fraternity</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/diarra_sport_face.png}" class="card-img-top" alt="Sac à dos Diarra">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Diarra</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/nveng_pink_face_1.png}" class="card-img-top" alt="Sac à dos Nveng">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Nveng</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/i34.jpg}" class="card-img-top" alt="Sac à dos Nveng">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos martin paul samba</p>
+              </div>
+            </a>
+          </div>
 
-  <th:block th:fragment="bottom-scripts">
-    <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
-  </th:block>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/i32.jpg}" class="card-img-top" alt="Sac à dos Manga">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Manga</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/sankara.jpg}" class="card-img-top" alt="Sac à dos Sankara">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Sankara</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="Prescolaire" class="mt-5" th:fragment="sec2">
+      >>>>>>> d298867 (premier commit)
+      <div class="container">
+        <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS PRE-PRIMAIRES</strong> </h3>
+        <div class="border-bottom bg-secondary "></div>
+        <div class="row justify-content-center mt-3 ">
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/asso rouge.png}" class="card-img-top" alt="Trousse Asso">
+                <div class="price text-danger fw-bold text-center">12,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Trousse Asso</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/converge_purple_close.png}" class="card-img-top" alt="Trousse Converge">
+                <div class="price text-danger fw-bold text-center">14,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Trousse Converge</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/confident.png}" class="card-img-top" alt="Sac à dos Confident">
+                <div class="price text-danger fw-bold text-center">10,49€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Confident</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/Peaceful.png}" class="card-img-top" alt="Sac à dos Peaceful">
+                <div class="price text-danger fw-bold text-center">11,90€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Peaceful</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/hemle_fleuri_face_1.png}" class="card-img-top" alt="Sac à dos Hemle">
+                <div class="price text-danger fw-bold text-center">13,75€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Hemle</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/Smart.png}" class="card-img-top" alt="Sac à dos Smart">
+                <div class="price text-danger fw-bold text-center">#€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Smart</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/meka_green.png}" class="card-img-top" alt="Trousse Meka">
+                <div class="price text-danger fw-bold text-center">9,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Trousse Meka</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/milla.png}" class="card-img-top" alt="Sac à dos Milla">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac à dos Milla</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="Loisir" class="mt-5" th:fragment="sec4">
+      <div class="container">
+        <h3 class="mb-4"><strong>EXPLORE LES SAC A DOS POUR LOISIR</strong> </h3>
+        <div class="border-bottom bg-secondary "></div>
+        <div class="row justify-content-center mt-3">
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/muto_green_face_3.png}" class="card-img-top" alt="Sacoche Muto">
+                <div class="price text-danger fw-bold text-center">12,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sacoche Muto</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/easy_sport_up.png}" class="card-img-top" alt="Sacoche Easy Sport">
+                <div class="price text-danger fw-bold text-center">14,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sacoche Easy Sport</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/cops_diversity_stand_face.png}" class="card-img-top" alt="Sacoche Cops">
+                <div class="price text-danger fw-bold text-center">10,49€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sacoche Cops</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/nyama_dark_blue_closed.png}" class="card-img-top" alt="Sac Nyama">
+                <div class="price text-danger fw-bold text-center">11,90€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac Nyama</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/nyango.png}" class="card-img-top" alt="Sac Nyango">
+                <div class="price text-danger fw-bold text-center">13,75€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac Nyango</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/mercy_diversity_face.png}" class="card-img-top" alt="Sac Mercy">
+                <div class="price text-danger fw-bold text-center">15,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sac Mercy</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/i42.jpg}" class="card-img-top" alt="Sacoche Kabrel">
+                <div class="price text-danger fw-bold text-center">9,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sacoche Kabrel</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/easy_purple_face_2.png}" class="card-img-top" alt="Sacoche Easy">
+                <div class="price text-danger fw-bold text-center">8,99€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Sacoche Easy</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="Accessoire" class="mt-5" th:fragment="sec-accessoire">
+      <div class="container">
+        <h3 class="mb-4">Produits Accessoires</h3>
+        <div class="row justify-content-center">
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/accessoire_example_1.png}" class="card-img-top" alt="Accessoire 1">
+                <div class="price text-danger fw-bold text-center">5,00€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Trousse à crayons</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3 mb-4" style="max-width: 220px;">
+            <a href="#" class="card custom-card text-decoration-none">
+              <div class="img-container">
+                <img th:src="@{/img/accessoire_example_2.png}" class="card-img-top" alt="Accessoire 2">
+                <div class="price text-danger fw-bold text-center">7,50€</div>
+              </div>
+              <div class="card-body">
+                <p class="card-text text-dark">Porte-clés Gyami</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="p-0 navbar navbar-expand-md custumize mt-5">
+      <div class="container-fluid">
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu1">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu1">
+          <ul class="navbar-nav">
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/compte/list}" class="nav-link text-light">Comptes</a>
+            </li>
+            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+              <a th:href="@{/poste/list}" class="nav-link text-light">Postes</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">Partcipants</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a th:href="@{/Participant/form}" class="nav-link">Inscription</a>
+                </li>
+                <li>
+                  <a th:href="@{/Participant/list}" class="nav-link">Listes</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle text-light" data-bs-toggle="dropdown">A propos</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a th:href="@{/}" class="dropdown-item">Accueil</a>
+                </li>
+                <li>
+                  <a th:href="@{/qui-sommes-nous}" class="dropdown-item">Qui sommes-nous ?</a>
+                </li>
+                <li>
+                  <a th:href="@{/mentions-legales}" class="dropdown-item">Mentions légales</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <ul class=" navbar-nav ms-auto">
+            <li class="nav-item dropdown text-md-end" style="min-width: 8rem;">
+              <a class="nav-link dropdown-toggle bg-success" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi-person-circle">&nbsp;</i>
+                <span sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+              </a>
+              <ul class="dropdown-menu text-light">
+                <li sec:authorize="isAnonymous()">
+                  <a th:href="@{/connexion}" class="dropdown-item">Se connecter</a>
+                </li>
+                <li sec:authorize="isAuthenticated()">
+                  <a th:href="@{/logout?continue}" class="dropdown-item">Déconnexion</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <th:block th:fragment="bottom-scripts">
+      <script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
+    </th:block>
 
 </body>
 
